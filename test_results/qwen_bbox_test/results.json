@@ -1,0 +1,2233 @@
+{
+  "model": "dry-run",
+  "scenes_tested": 23,
+  "total_ground_truth_markers": 52,
+  "inside_predicted_box": 52,
+  "inside_box_rate": 1.0,
+  "mean_center_dist_pct": 2.44,
+  "results": [
+    {
+      "kind": "node",
+      "id": "poolrooms",
+      "name": "The Poolrooms",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Side arch",
+          "x": 7.0,
+          "y": 58.0
+        },
+        {
+          "label": "Steel service door",
+          "x": 19.0,
+          "y": 53.0
+        },
+        {
+          "label": "Tiled stairs ascending",
+          "x": 84.0,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Side arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            18.000000000000007,
+            420.0,
+            158.0,
+            700.0
+          ],
+          "x_pct": 8.8,
+          "y_pct": 56.0
+        },
+        {
+          "label": "Steel service door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            105.0,
+            405.0,
+            245.0,
+            685.0
+          ],
+          "x_pct": 17.5,
+          "y_pct": 54.5
+        },
+        {
+          "label": "Tiled stairs ascending",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            788.0,
+            360.0,
+            928.0,
+            640.0
+          ],
+          "x_pct": 85.8,
+          "y_pct": 50.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Steel service door",
+          "gt_xy": [
+            19.0,
+            53.0
+          ],
+          "pred_label": "Steel service door",
+          "pred_xy": [
+            17.5,
+            54.5
+          ],
+          "pred_bbox_1000": [
+            105.0,
+            405.0,
+            245.0,
+            685.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Tiled stairs ascending",
+          "gt_xy": [
+            84.0,
+            52.0
+          ],
+          "pred_label": "Tiled stairs ascending",
+          "pred_xy": [
+            85.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            788.0,
+            360.0,
+            928.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Side arch",
+          "gt_xy": [
+            7.0,
+            58.0
+          ],
+          "pred_label": "Side arch",
+          "pred_xy": [
+            8.8,
+            56.0
+          ],
+          "pred_bbox_1000": [
+            18.000000000000007,
+            420.0,
+            158.0,
+            700.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "office",
+      "name": "Night Office (Level 0)",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Steel fire door",
+          "x": 14.0,
+          "y": 54.0
+        },
+        {
+          "label": "Rear office door",
+          "x": 58.5,
+          "y": 48.0
+        },
+        {
+          "label": "Freight elevator",
+          "x": 82.0,
+          "y": 56.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Steel fire door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            88.0,
+            380.0,
+            228.0,
+            660.0
+          ],
+          "x_pct": 15.8,
+          "y_pct": 52.0
+        },
+        {
+          "label": "Rear office door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            500.0,
+            355.0,
+            640.0,
+            635.0
+          ],
+          "x_pct": 57.0,
+          "y_pct": 49.5
+        },
+        {
+          "label": "Freight elevator",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            768.0,
+            400.0,
+            908.0,
+            680.0
+          ],
+          "x_pct": 83.8,
+          "y_pct": 54.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Rear office door",
+          "gt_xy": [
+            58.5,
+            48.0
+          ],
+          "pred_label": "Rear office door",
+          "pred_xy": [
+            57.0,
+            49.5
+          ],
+          "pred_bbox_1000": [
+            500.0,
+            355.0,
+            640.0,
+            635.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Freight elevator",
+          "gt_xy": [
+            82.0,
+            56.0
+          ],
+          "pred_label": "Freight elevator",
+          "pred_xy": [
+            83.8,
+            54.0
+          ],
+          "pred_bbox_1000": [
+            768.0,
+            400.0,
+            908.0,
+            680.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Steel fire door",
+          "gt_xy": [
+            14.0,
+            54.0
+          ],
+          "pred_label": "Steel fire door",
+          "pred_xy": [
+            15.8,
+            52.0
+          ],
+          "pred_bbox_1000": [
+            88.0,
+            380.0,
+            228.0,
+            660.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "mall",
+      "name": "Abandoned Mall (3:00 AM)",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Freight elevator",
+          "x": 16.0,
+          "y": 50.0
+        },
+        {
+          "label": "Atrium transit doors",
+          "x": 46.5,
+          "y": 45.0
+        },
+        {
+          "label": "Concrete stairs descending",
+          "x": 84.0,
+          "y": 72.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Freight elevator",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            108.0,
+            340.0,
+            248.0,
+            620.0
+          ],
+          "x_pct": 17.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Atrium transit doors",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            380.0,
+            325.0,
+            520.0,
+            605.0
+          ],
+          "x_pct": 45.0,
+          "y_pct": 46.5
+        },
+        {
+          "label": "Concrete stairs descending",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            788.0,
+            560.0,
+            928.0,
+            840.0
+          ],
+          "x_pct": 85.8,
+          "y_pct": 70.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Atrium transit doors",
+          "gt_xy": [
+            46.5,
+            45.0
+          ],
+          "pred_label": "Atrium transit doors",
+          "pred_xy": [
+            45.0,
+            46.5
+          ],
+          "pred_bbox_1000": [
+            380.0,
+            325.0,
+            520.0,
+            605.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Concrete stairs descending",
+          "gt_xy": [
+            84.0,
+            72.0
+          ],
+          "pred_label": "Concrete stairs descending",
+          "pred_xy": [
+            85.8,
+            70.0
+          ],
+          "pred_bbox_1000": [
+            788.0,
+            560.0,
+            928.0,
+            840.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Freight elevator",
+          "gt_xy": [
+            16.0,
+            50.0
+          ],
+          "pred_label": "Freight elevator",
+          "pred_xy": [
+            17.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            108.0,
+            340.0,
+            248.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "subway",
+      "name": "Abandoned Subway Platform",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Stopped escalator",
+          "x": 23.0,
+          "y": 46.0
+        },
+        {
+          "label": "Tiled arch tunnel",
+          "x": 47.0,
+          "y": 50.0
+        },
+        {
+          "label": "Steel doors (P)",
+          "x": 84.0,
+          "y": 57.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Stopped escalator",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            178.0,
+            300.0,
+            318.0,
+            580.0
+          ],
+          "x_pct": 24.8,
+          "y_pct": 44.0
+        },
+        {
+          "label": "Tiled arch tunnel",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            385.0,
+            375.0,
+            525.0,
+            655.0
+          ],
+          "x_pct": 45.5,
+          "y_pct": 51.5
+        },
+        {
+          "label": "Steel doors (P)",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            788.0,
+            410.0,
+            928.0,
+            690.0
+          ],
+          "x_pct": 85.8,
+          "y_pct": 55.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Tiled arch tunnel",
+          "gt_xy": [
+            47.0,
+            50.0
+          ],
+          "pred_label": "Tiled arch tunnel",
+          "pred_xy": [
+            45.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            385.0,
+            375.0,
+            525.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Steel doors (P)",
+          "gt_xy": [
+            84.0,
+            57.0
+          ],
+          "pred_label": "Steel doors (P)",
+          "pred_xy": [
+            85.8,
+            55.0
+          ],
+          "pred_bbox_1000": [
+            788.0,
+            410.0,
+            928.0,
+            690.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Stopped escalator",
+          "gt_xy": [
+            23.0,
+            46.0
+          ],
+          "pred_label": "Stopped escalator",
+          "pred_xy": [
+            24.8,
+            44.0
+          ],
+          "pred_bbox_1000": [
+            178.0,
+            300.0,
+            318.0,
+            580.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "hotel",
+      "name": "1970s Hotel Corridor",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Walnut double doors",
+          "x": 27.0,
+          "y": 49.0
+        },
+        {
+          "label": "Metro glass entrance",
+          "x": 68.0,
+          "y": 50.0
+        },
+        {
+          "label": "Right alcove doorway",
+          "x": 88.5,
+          "y": 48.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Walnut double doors",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            218.0,
+            330.0,
+            358.0,
+            610.0
+          ],
+          "x_pct": 28.8,
+          "y_pct": 47.0
+        },
+        {
+          "label": "Metro glass entrance",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            595.0,
+            375.0,
+            735.0,
+            655.0
+          ],
+          "x_pct": 66.5,
+          "y_pct": 51.5
+        },
+        {
+          "label": "Right alcove doorway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            833.0,
+            320.0,
+            973.0,
+            600.0
+          ],
+          "x_pct": 90.3,
+          "y_pct": 46.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Metro glass entrance",
+          "gt_xy": [
+            68.0,
+            50.0
+          ],
+          "pred_label": "Metro glass entrance",
+          "pred_xy": [
+            66.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            595.0,
+            375.0,
+            735.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Right alcove doorway",
+          "gt_xy": [
+            88.5,
+            48.0
+          ],
+          "pred_label": "Right alcove doorway",
+          "pred_xy": [
+            90.3,
+            46.0
+          ],
+          "pred_bbox_1000": [
+            833.0,
+            320.0,
+            973.0,
+            600.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Walnut double doors",
+          "gt_xy": [
+            27.0,
+            49.0
+          ],
+          "pred_label": "Walnut double doors",
+          "pred_xy": [
+            28.8,
+            47.0
+          ],
+          "pred_bbox_1000": [
+            218.0,
+            330.0,
+            358.0,
+            610.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "parking",
+      "name": "Subterranean Parking B4",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "White-tiled tunnel",
+          "x": 31.0,
+          "y": 53.0
+        },
+        {
+          "label": "Hazard fire doors",
+          "x": 73.5,
+          "y": 46.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "White-tiled tunnel",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            258.0,
+            370.0,
+            398.0,
+            650.0
+          ],
+          "x_pct": 32.8,
+          "y_pct": 51.0
+        },
+        {
+          "label": "Hazard fire doors",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            650.0,
+            335.0,
+            790.0,
+            615.0
+          ],
+          "x_pct": 72.0,
+          "y_pct": 47.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Hazard fire doors",
+          "gt_xy": [
+            73.5,
+            46.0
+          ],
+          "pred_label": "Hazard fire doors",
+          "pred_xy": [
+            72.0,
+            47.5
+          ],
+          "pred_bbox_1000": [
+            650.0,
+            335.0,
+            790.0,
+            615.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "White-tiled tunnel",
+          "gt_xy": [
+            31.0,
+            53.0
+          ],
+          "pred_label": "White-tiled tunnel",
+          "pred_xy": [
+            32.8,
+            51.0
+          ],
+          "pred_bbox_1000": [
+            258.0,
+            370.0,
+            398.0,
+            650.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "conservatory",
+      "name": "Overgrown Conservatory",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Amber walnut door",
+          "x": 12.4,
+          "y": 52.05
+        },
+        {
+          "label": "Verdigris glass arch",
+          "x": 83.1,
+          "y": 46.05
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Amber walnut door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            72.00000000000001,
+            360.5,
+            212.00000000000003,
+            640.5
+          ],
+          "x_pct": 14.2,
+          "y_pct": 50.05
+        },
+        {
+          "label": "Verdigris glass arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            746.0,
+            335.5,
+            886.0,
+            615.5
+          ],
+          "x_pct": 81.6,
+          "y_pct": 47.55
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Verdigris glass arch",
+          "gt_xy": [
+            83.1,
+            46.05
+          ],
+          "pred_label": "Verdigris glass arch",
+          "pred_xy": [
+            81.6,
+            47.55
+          ],
+          "pred_bbox_1000": [
+            746.0,
+            335.5,
+            886.0,
+            615.5
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Amber walnut door",
+          "gt_xy": [
+            12.4,
+            52.05
+          ],
+          "pred_label": "Amber walnut door",
+          "pred_xy": [
+            14.2,
+            50.05
+          ],
+          "pred_bbox_1000": [
+            72.00000000000001,
+            360.5,
+            212.00000000000003,
+            640.5
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "aqueduct",
+      "name": "Subterranean Aqueduct",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Glazed greenhouse arch",
+          "x": 15.3,
+          "y": 46.6
+        },
+        {
+          "label": "Grated copper stairs",
+          "x": 86.0,
+          "y": 52.5
+        },
+        {
+          "label": "Dark tunnel entrance",
+          "x": 74.5,
+          "y": 51.75
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Glazed greenhouse arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            101.00000000000001,
+            306.0,
+            241.0,
+            586.0
+          ],
+          "x_pct": 17.1,
+          "y_pct": 44.6
+        },
+        {
+          "label": "Grated copper stairs",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            775.0,
+            400.0,
+            915.0,
+            680.0
+          ],
+          "x_pct": 84.5,
+          "y_pct": 54.0
+        },
+        {
+          "label": "Dark tunnel entrance",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            693.0,
+            357.5,
+            833.0,
+            637.5
+          ],
+          "x_pct": 76.3,
+          "y_pct": 49.75
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Grated copper stairs",
+          "gt_xy": [
+            86.0,
+            52.5
+          ],
+          "pred_label": "Grated copper stairs",
+          "pred_xy": [
+            84.5,
+            54.0
+          ],
+          "pred_bbox_1000": [
+            775.0,
+            400.0,
+            915.0,
+            680.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Dark tunnel entrance",
+          "gt_xy": [
+            74.5,
+            51.75
+          ],
+          "pred_label": "Dark tunnel entrance",
+          "pred_xy": [
+            76.3,
+            49.75
+          ],
+          "pred_bbox_1000": [
+            693.0,
+            357.5,
+            833.0,
+            637.5
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Glazed greenhouse arch",
+          "gt_xy": [
+            15.3,
+            46.6
+          ],
+          "pred_label": "Glazed greenhouse arch",
+          "pred_xy": [
+            17.1,
+            44.6
+          ],
+          "pred_bbox_1000": [
+            101.00000000000001,
+            306.0,
+            241.0,
+            586.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "observatory",
+      "name": "Botanical Observatory Dome",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Mist catwalk portal",
+          "x": 30.4,
+          "y": 49.7
+        },
+        {
+          "label": "Overgrown side arch",
+          "x": 72.5,
+          "y": 50.5
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Mist catwalk portal",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            251.99999999999994,
+            337.0,
+            391.99999999999994,
+            617.0
+          ],
+          "x_pct": 32.2,
+          "y_pct": 47.7
+        },
+        {
+          "label": "Overgrown side arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            640.0,
+            380.0,
+            780.0,
+            660.0
+          ],
+          "x_pct": 71.0,
+          "y_pct": 52.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Overgrown side arch",
+          "gt_xy": [
+            72.5,
+            50.5
+          ],
+          "pred_label": "Overgrown side arch",
+          "pred_xy": [
+            71.0,
+            52.0
+          ],
+          "pred_bbox_1000": [
+            640.0,
+            380.0,
+            780.0,
+            660.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Mist catwalk portal",
+          "gt_xy": [
+            30.4,
+            49.7
+          ],
+          "pred_label": "Mist catwalk portal",
+          "pred_xy": [
+            32.2,
+            47.7
+          ],
+          "pred_bbox_1000": [
+            251.99999999999994,
+            337.0,
+            391.99999999999994,
+            617.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "sluice_hall",
+      "name": "Flooded Sluice Chamber",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Vaulted aqueduct mouth",
+          "x": 23.9,
+          "y": 51.2
+        },
+        {
+          "label": "Fern concrete arch",
+          "x": 78.5,
+          "y": 49.75
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Vaulted aqueduct mouth",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            187.0,
+            352.0,
+            327.0,
+            632.0
+          ],
+          "x_pct": 25.7,
+          "y_pct": 49.2
+        },
+        {
+          "label": "Fern concrete arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            700.0,
+            372.5,
+            840.0,
+            652.5
+          ],
+          "x_pct": 77.0,
+          "y_pct": 51.25
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Fern concrete arch",
+          "gt_xy": [
+            78.5,
+            49.75
+          ],
+          "pred_label": "Fern concrete arch",
+          "pred_xy": [
+            77.0,
+            51.25
+          ],
+          "pred_bbox_1000": [
+            700.0,
+            372.5,
+            840.0,
+            652.5
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Vaulted aqueduct mouth",
+          "gt_xy": [
+            23.9,
+            51.2
+          ],
+          "pred_label": "Vaulted aqueduct mouth",
+          "pred_xy": [
+            25.7,
+            49.2
+          ],
+          "pred_bbox_1000": [
+            187.0,
+            352.0,
+            327.0,
+            632.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "corridor",
+      "name": "Service Corridor",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Door to Poolrooms",
+          "x": 31.0,
+          "y": 52.0
+        },
+        {
+          "label": "Door to Office",
+          "x": 73.0,
+          "y": 53.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Door to Poolrooms",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            258.0,
+            360.0,
+            398.0,
+            640.0
+          ],
+          "x_pct": 32.8,
+          "y_pct": 50.0
+        },
+        {
+          "label": "Door to Office",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            645.0,
+            405.0,
+            785.0,
+            685.0
+          ],
+          "x_pct": 71.5,
+          "y_pct": 54.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Door to Office",
+          "gt_xy": [
+            73.0,
+            53.0
+          ],
+          "pred_label": "Door to Office",
+          "pred_xy": [
+            71.5,
+            54.5
+          ],
+          "pred_bbox_1000": [
+            645.0,
+            405.0,
+            785.0,
+            685.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Door to Poolrooms",
+          "gt_xy": [
+            31.0,
+            52.0
+          ],
+          "pred_label": "Door to Poolrooms",
+          "pred_xy": [
+            32.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            258.0,
+            360.0,
+            398.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "elevator",
+      "name": "Freight Elevator",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Exit to Office",
+          "x": 18.0,
+          "y": 44.0
+        },
+        {
+          "label": "Exit to Mall",
+          "x": 74.0,
+          "y": 55.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Exit to Office",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            128.0,
+            280.0,
+            268.0,
+            560.0
+          ],
+          "x_pct": 19.8,
+          "y_pct": 42.0
+        },
+        {
+          "label": "Exit to Mall",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            655.0,
+            425.0,
+            795.0,
+            705.0
+          ],
+          "x_pct": 72.5,
+          "y_pct": 56.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Exit to Mall",
+          "gt_xy": [
+            74.0,
+            55.0
+          ],
+          "pred_label": "Exit to Mall",
+          "pred_xy": [
+            72.5,
+            56.5
+          ],
+          "pred_bbox_1000": [
+            655.0,
+            425.0,
+            795.0,
+            705.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Exit to Office",
+          "gt_xy": [
+            18.0,
+            44.0
+          ],
+          "pred_label": "Exit to Office",
+          "pred_xy": [
+            19.8,
+            42.0
+          ],
+          "pred_bbox_1000": [
+            128.0,
+            280.0,
+            268.0,
+            560.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "stairwell",
+      "name": "Concrete Stairwell",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Up to Mall",
+          "x": 37.0,
+          "y": 40.0
+        },
+        {
+          "label": "Down to Poolrooms",
+          "x": 68.0,
+          "y": 72.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Up to Mall",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            318.0,
+            240.0,
+            458.0,
+            520.0
+          ],
+          "x_pct": 38.8,
+          "y_pct": 38.0
+        },
+        {
+          "label": "Down to Poolrooms",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            595.0,
+            595.0,
+            735.0,
+            875.0
+          ],
+          "x_pct": 66.5,
+          "y_pct": 73.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Down to Poolrooms",
+          "gt_xy": [
+            68.0,
+            72.0
+          ],
+          "pred_label": "Down to Poolrooms",
+          "pred_xy": [
+            66.5,
+            73.5
+          ],
+          "pred_bbox_1000": [
+            595.0,
+            595.0,
+            735.0,
+            875.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Up to Mall",
+          "gt_xy": [
+            37.0,
+            40.0
+          ],
+          "pred_label": "Up to Mall",
+          "pred_xy": [
+            38.8,
+            38.0
+          ],
+          "pred_bbox_1000": [
+            318.0,
+            240.0,
+            458.0,
+            520.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "vestibule",
+      "name": "Mezzanine Annex Vestibule",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Door to Office",
+          "x": 24.0,
+          "y": 54.0
+        },
+        {
+          "label": "Double doors to Hotel",
+          "x": 69.0,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Door to Office",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            188.0,
+            380.0,
+            328.0,
+            660.0
+          ],
+          "x_pct": 25.8,
+          "y_pct": 52.0
+        },
+        {
+          "label": "Double doors to Hotel",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            605.0,
+            395.0,
+            745.0,
+            675.0
+          ],
+          "x_pct": 67.5,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Double doors to Hotel",
+          "gt_xy": [
+            69.0,
+            52.0
+          ],
+          "pred_label": "Double doors to Hotel",
+          "pred_xy": [
+            67.5,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            605.0,
+            395.0,
+            745.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Door to Office",
+          "gt_xy": [
+            24.0,
+            54.0
+          ],
+          "pred_label": "Door to Office",
+          "pred_xy": [
+            25.8,
+            52.0
+          ],
+          "pred_bbox_1000": [
+            188.0,
+            380.0,
+            328.0,
+            660.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "escalator",
+      "name": "Stopped Transit Escalator",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Up to Mall",
+          "x": 35.0,
+          "y": 35.0
+        },
+        {
+          "label": "Down to Subway",
+          "x": 56.0,
+          "y": 78.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Up to Mall",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            298.0,
+            190.0,
+            438.0,
+            470.0
+          ],
+          "x_pct": 36.8,
+          "y_pct": 33.0
+        },
+        {
+          "label": "Down to Subway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            475.0,
+            655.0,
+            615.0,
+            935.0
+          ],
+          "x_pct": 54.5,
+          "y_pct": 79.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Down to Subway",
+          "gt_xy": [
+            56.0,
+            78.0
+          ],
+          "pred_label": "Down to Subway",
+          "pred_xy": [
+            54.5,
+            79.5
+          ],
+          "pred_bbox_1000": [
+            475.0,
+            655.0,
+            615.0,
+            935.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Up to Mall",
+          "gt_xy": [
+            35.0,
+            35.0
+          ],
+          "pred_label": "Up to Mall",
+          "pred_xy": [
+            36.8,
+            33.0
+          ],
+          "pred_bbox_1000": [
+            298.0,
+            190.0,
+            438.0,
+            470.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "tunnel",
+      "name": "Tiled Utility Tunnel",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Archway to Poolrooms",
+          "x": 20.0,
+          "y": 55.0
+        },
+        {
+          "label": "Archway to Parking B4",
+          "x": 72.0,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Archway to Poolrooms",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            148.0,
+            390.0,
+            288.0,
+            670.0
+          ],
+          "x_pct": 21.8,
+          "y_pct": 53.0
+        },
+        {
+          "label": "Archway to Parking B4",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            635.0,
+            375.0,
+            775.0,
+            655.0
+          ],
+          "x_pct": 70.5,
+          "y_pct": 51.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Archway to Parking B4",
+          "gt_xy": [
+            72.0,
+            50.0
+          ],
+          "pred_label": "Archway to Parking B4",
+          "pred_xy": [
+            70.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            635.0,
+            375.0,
+            775.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Archway to Poolrooms",
+          "gt_xy": [
+            20.0,
+            55.0
+          ],
+          "pred_label": "Archway to Poolrooms",
+          "pred_xy": [
+            21.8,
+            53.0
+          ],
+          "pred_bbox_1000": [
+            148.0,
+            390.0,
+            288.0,
+            670.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "underpass",
+      "name": "Tiled Metro Concourse",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Up to 1970s Hotel",
+          "x": 26.0,
+          "y": 46.0
+        },
+        {
+          "label": "Tunnel to Subway",
+          "x": 83.0,
+          "y": 54.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Up to 1970s Hotel",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            208.0,
+            300.0,
+            348.0,
+            580.0
+          ],
+          "x_pct": 27.8,
+          "y_pct": 44.0
+        },
+        {
+          "label": "Tunnel to Subway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            745.0,
+            415.0,
+            885.0,
+            695.0
+          ],
+          "x_pct": 81.5,
+          "y_pct": 55.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Tunnel to Subway",
+          "gt_xy": [
+            83.0,
+            54.0
+          ],
+          "pred_label": "Tunnel to Subway",
+          "pred_xy": [
+            81.5,
+            55.5
+          ],
+          "pred_bbox_1000": [
+            745.0,
+            415.0,
+            885.0,
+            695.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Up to 1970s Hotel",
+          "gt_xy": [
+            26.0,
+            46.0
+          ],
+          "pred_label": "Up to 1970s Hotel",
+          "pred_xy": [
+            27.8,
+            44.0
+          ],
+          "pred_bbox_1000": [
+            208.0,
+            300.0,
+            348.0,
+            580.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "ramp",
+      "name": "Concrete Transfer Passage",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Doors to Subway (P)",
+          "x": 21.0,
+          "y": 55.0
+        },
+        {
+          "label": "Hazard doors to Parking B4",
+          "x": 80.0,
+          "y": 45.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Doors to Subway (P)",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            158.0,
+            390.0,
+            298.0,
+            670.0
+          ],
+          "x_pct": 22.8,
+          "y_pct": 53.0
+        },
+        {
+          "label": "Hazard doors to Parking B4",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            715.0,
+            325.0,
+            855.0,
+            605.0
+          ],
+          "x_pct": 78.5,
+          "y_pct": 46.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Hazard doors to Parking B4",
+          "gt_xy": [
+            80.0,
+            45.0
+          ],
+          "pred_label": "Hazard doors to Parking B4",
+          "pred_xy": [
+            78.5,
+            46.5
+          ],
+          "pred_bbox_1000": [
+            715.0,
+            325.0,
+            855.0,
+            605.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Doors to Subway (P)",
+          "gt_xy": [
+            21.0,
+            55.0
+          ],
+          "pred_label": "Doors to Subway (P)",
+          "pred_xy": [
+            22.8,
+            53.0
+          ],
+          "pred_bbox_1000": [
+            158.0,
+            390.0,
+            298.0,
+            670.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "greenhouse_door",
+      "name": "Conservatory Vestibule",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Door to 1970s Hotel",
+          "x": 28.55,
+          "y": 47.2
+        },
+        {
+          "label": "Doors to Conservatory",
+          "x": 67.2,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Door to 1970s Hotel",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            233.5,
+            312.0,
+            373.5,
+            592.0
+          ],
+          "x_pct": 30.35,
+          "y_pct": 45.2
+        },
+        {
+          "label": "Doors to Conservatory",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            587.0,
+            375.0,
+            727.0,
+            655.0
+          ],
+          "x_pct": 65.7,
+          "y_pct": 51.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Doors to Conservatory",
+          "gt_xy": [
+            67.2,
+            50.0
+          ],
+          "pred_label": "Doors to Conservatory",
+          "pred_xy": [
+            65.7,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            587.0,
+            375.0,
+            727.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Door to 1970s Hotel",
+          "gt_xy": [
+            28.55,
+            47.2
+          ],
+          "pred_label": "Door to 1970s Hotel",
+          "pred_xy": [
+            30.35,
+            45.2
+          ],
+          "pred_bbox_1000": [
+            233.5,
+            312.0,
+            373.5,
+            592.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "glassway",
+      "name": "Glazed Breezeway",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Arch to Conservatory",
+          "x": 23.9,
+          "y": 49.65
+        },
+        {
+          "label": "Gallery to Aqueduct",
+          "x": 80.0,
+          "y": 53.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Arch to Conservatory",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            187.0,
+            336.5,
+            327.0,
+            616.5
+          ],
+          "x_pct": 25.7,
+          "y_pct": 47.65
+        },
+        {
+          "label": "Gallery to Aqueduct",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            715.0,
+            405.0,
+            855.0,
+            685.0
+          ],
+          "x_pct": 78.5,
+          "y_pct": 54.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Gallery to Aqueduct",
+          "gt_xy": [
+            80.0,
+            53.0
+          ],
+          "pred_label": "Gallery to Aqueduct",
+          "pred_xy": [
+            78.5,
+            54.5
+          ],
+          "pred_bbox_1000": [
+            715.0,
+            405.0,
+            855.0,
+            685.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Arch to Conservatory",
+          "gt_xy": [
+            23.9,
+            49.65
+          ],
+          "pred_label": "Arch to Conservatory",
+          "pred_xy": [
+            25.7,
+            47.65
+          ],
+          "pred_bbox_1000": [
+            187.0,
+            336.5,
+            327.0,
+            616.5
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "catwalk",
+      "name": "Verdigris Copper Catwalk",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Arch to Aqueduct",
+          "x": 29.5,
+          "y": 54.5
+        },
+        {
+          "label": "Steps to Observatory",
+          "x": 79.0,
+          "y": 59.45
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Arch to Aqueduct",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            243.0,
+            385.0,
+            383.0,
+            665.0
+          ],
+          "x_pct": 31.3,
+          "y_pct": 52.5
+        },
+        {
+          "label": "Steps to Observatory",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            705.0,
+            469.5,
+            845.0,
+            749.5
+          ],
+          "x_pct": 77.5,
+          "y_pct": 60.95
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Steps to Observatory",
+          "gt_xy": [
+            79.0,
+            59.45
+          ],
+          "pred_label": "Steps to Observatory",
+          "pred_xy": [
+            77.5,
+            60.95
+          ],
+          "pred_bbox_1000": [
+            705.0,
+            469.5,
+            845.0,
+            749.5
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Arch to Aqueduct",
+          "gt_xy": [
+            29.5,
+            54.5
+          ],
+          "pred_label": "Arch to Aqueduct",
+          "pred_xy": [
+            31.3,
+            52.5
+          ],
+          "pred_bbox_1000": [
+            243.0,
+            385.0,
+            383.0,
+            665.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "drainage",
+      "name": "Subterranean Drainage Gallery",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Tunnel to Aqueduct",
+          "x": 17.5,
+          "y": 48.0
+        },
+        {
+          "label": "Passage to Sluice Chamber",
+          "x": 73.0,
+          "y": 48.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Tunnel to Aqueduct",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            123.0,
+            320.0,
+            263.0,
+            600.0
+          ],
+          "x_pct": 19.3,
+          "y_pct": 46.0
+        },
+        {
+          "label": "Passage to Sluice Chamber",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            645.0,
+            355.0,
+            785.0,
+            635.0
+          ],
+          "x_pct": 71.5,
+          "y_pct": 49.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Passage to Sluice Chamber",
+          "gt_xy": [
+            73.0,
+            48.0
+          ],
+          "pred_label": "Passage to Sluice Chamber",
+          "pred_xy": [
+            71.5,
+            49.5
+          ],
+          "pred_bbox_1000": [
+            645.0,
+            355.0,
+            785.0,
+            635.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Tunnel to Aqueduct",
+          "gt_xy": [
+            17.5,
+            48.0
+          ],
+          "pred_label": "Tunnel to Aqueduct",
+          "pred_xy": [
+            19.3,
+            46.0
+          ],
+          "pred_bbox_1000": [
+            123.0,
+            320.0,
+            263.0,
+            600.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "overgrown_arch",
+      "name": "Fern-Draped Observatory Arch",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Doorway to Sluice Chamber",
+          "x": 21.15,
+          "y": 48.5
+        },
+        {
+          "label": "Arch to Observatory Dome",
+          "x": 71.0,
+          "y": 46.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Doorway to Sluice Chamber",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            159.5,
+            325.0,
+            299.5,
+            605.0
+          ],
+          "x_pct": 22.95,
+          "y_pct": 46.5
+        },
+        {
+          "label": "Arch to Observatory Dome",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            625.0,
+            335.0,
+            765.0,
+            615.0
+          ],
+          "x_pct": 69.5,
+          "y_pct": 47.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Arch to Observatory Dome",
+          "gt_xy": [
+            71.0,
+            46.0
+          ],
+          "pred_label": "Arch to Observatory Dome",
+          "pred_xy": [
+            69.5,
+            47.5
+          ],
+          "pred_bbox_1000": [
+            625.0,
+            335.0,
+            765.0,
+            615.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Doorway to Sluice Chamber",
+          "gt_xy": [
+            21.15,
+            48.5
+          ],
+          "pred_label": "Doorway to Sluice Chamber",
+          "pred_xy": [
+            22.95,
+            46.5
+          ],
+          "pred_bbox_1000": [
+            159.5,
+            325.0,
+            299.5,
+            605.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    }
+  ]
+}

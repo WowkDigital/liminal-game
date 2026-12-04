@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LIMINAL // Transition Graph</title>
+  <link rel="stylesheet" href="styles.css?v=202612040503" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <span id="state-badge" class="badge badge--node">LOCATION</span>
+        <div class="title-block">
+          <span id="space-subtitle" class="space-subtitle">NODE 01</span>
+          <h1 id="space-title" class="space-title">Loading...</h1>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill" title="Number of spatial transitions made">
+          <span class="stat-label">STEP</span>
+          <span id="step-counter" class="stat-value">00</span>
+        </div>
+        <div class="stat-pill" title="Discovered nodes and edges">
+          <span class="stat-label">FOUND</span>
+          <span id="visited-counter" class="stat-value">1/6 N · 0/8 E</span>
+        </div>
+        <button id="toggle-hints-btn" class="hud-btn is-active" type="button" aria-pressed="true" aria-label="Toggle markers">
+          <span class="btn-icon" aria-hidden="true">◎</span><span class="btn-text">Markers: ON</span>
+        </button>
+        <button id="toggle-audio-btn" class="hud-btn" type="button" aria-pressed="false" aria-label="Toggle audio">
+          <span class="btn-icon" aria-hidden="true">♪</span><span class="btn-text">Audio: OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Point & Click stage -->
+    <main class="stage-wrapper">
+      <section id="stage" class="stage" aria-label="Liminal space viewport">
+        <div id="scene-canvas" class="scene-canvas">
+          <img id="scene-img-a" class="scene-img is-visible" alt="Current space" />
+          <img id="scene-img-b" class="scene-img" alt="" aria-hidden="true" />
+
+          <div class="overlay-vignette" aria-hidden="true"></div>
+          <div class="overlay-scanlines" aria-hidden="true"></div>
+
+          <!-- Clickable hotspots layer -->
+          <div id="hotspots-layer" class="hotspots-layer"></div>
+        </div>
+
+        <!-- Corner spatial graph minimap -->
+        <aside id="graph-map-panel" class="graph-map-panel" aria-label="Location and transition graph schematic">
+          <div class="graph-map-header">
+            <span>SPATIAL GRAPH</span>
+            <span id="map-mode-label" class="map-mode">NODE</span>
+          </div>
+          <svg id="graph-map" viewBox="0 0 360 265" role="img" aria-label="Graph of locations and transitions">
+            <!-- Populated dynamically by app.js -->
+          </svg>
+          <div class="graph-legend">
+            <span><i class="dot dot--node"></i> Location (Node)</span>
+            <span><i class="dot dot--edge"></i> Transition (Edge)</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Bottom narrative bar and quick actions -->
+    <footer class="narrative-bar">
+      <p id="space-description" class="narrative-text"></p>
+      <div class="actions-block">
+        <div class="section-label">EXITS</div>
+        <div id="quick-actions" class="quick-actions"></div>
+      </div>
+      <div id="mobile-map-slot" class="mobile-map-slot"></div>
+    </footer>
+  </div>
+
+  <script src="graph-data.js?v=202612040503"></script>
+  <script src="app.js?v=202612040503"></script>
+</body>
+</html>

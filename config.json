@@ -1,0 +1,40 @@
+{
+  "project": {
+    "name": "LIMINAL // Transition Graph",
+    "base_dir": "c:\\Users\\kw314\\Documents\\AG_2.0\\liminal_game",
+    "assets_dir": "assets",
+    "graph_file": "graph-data.js"
+  },
+  "comfyui": {
+    "url": "http://127.0.0.1:8190",
+    "template_workflow": "C:\\Users\\kw314\\Pictures\\ComfyUI_ins2\\Comfy_ins2\\ComfyUI\\user\\default\\workflows\\MCP_v2.json",
+    "work_dir": "c:\\Users\\kw314\\Documents\\AG_2.0\\liminal_game\\work",
+    "extra_model_paths": "c:\\Users\\kw314\\Documents\\AG_2.0\\comfy_mcp\\extra_model_paths.yaml",
+    "mcp_python": "C:\\Users\\kw314\\Documents\\Claude\\comfyui_mcp\\venv\\Scripts\\python.exe",
+    "base_width": 1024,
+    "base_height": 600,
+    "upscale_enabled": true,
+    "upscale_factor": 2.0,
+    "output_width": 2048,
+    "output_height": 1200,
+    "vram_limit_gb": 8,
+    "free_vram_after_batch": true
+  },
+  "vision_llm": {
+    "provider": "lm_studio",
+    "url": "http://127.0.0.1:1234/v1",
+    "preferred_model": "qwen3-vl-8b-instruct",
+    "fallback_model": "qwen3-vl-4b",
+    "context_length": 4096,
+    "temperature": 0.1,
+    "bbox_scale": 1000,
+    "fallback_agent": "gemini_vision_read_file"
+  },
+  "deploy": {
+    "public_url": "https://lim-game.vps.wowkdigitalx.pl",
+    "vps_host": "178.250.46.209",
+    "vps_user": "deploy",
+    "remote_dir": "/home/deploy/lim-game",
+    "caddy_file": "/home/deploy/caddy/lim-game.caddy"
+  }
+}
