@@ -21,6 +21,7 @@
     "free_vram_after_batch": true
   },
   "vision_llm": {
+    "enabled": false,
     "provider": "lm_studio",
     "url": "http://127.0.0.1:1234/v1",
     "preferred_model": "qwen3-vl-8b-instruct",

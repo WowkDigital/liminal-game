@@ -10,6 +10,11 @@
   --danger: #e06c75;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ui-scale: 1;
+}
+
+html {
+  font-size: calc(16px * var(--ui-scale, 1));
 }
 
 * {
@@ -260,8 +265,8 @@ body {
 
 .hotspot-reticle {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: calc(42px * var(--ui-scale, 1));
+  height: calc(42px * var(--ui-scale, 1));
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.72);
   background: rgba(10, 14, 20, 0.45);
@@ -295,6 +300,340 @@ body {
 .hotspot-marker--edge .hotspot-dot {
   background: var(--accent-edge);
   box-shadow: 0 0 10px var(--accent-edge);
+}
+
+.hotspot-lucide {
+  width: calc(20px * var(--ui-scale, 1));
+  height: calc(20px * var(--ui-scale, 1));
+  stroke-width: 2.2;
+  color: var(--cluster-accent, var(--accent-node));
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.75));
+}
+
+.hotspot-marker--edge .hotspot-lucide {
+  color: var(--cluster-accent, var(--accent-edge));
+}
+
+.hotspot-marker.has-cluster-icon .hotspot-reticle {
+  border-color: var(--cluster-accent, rgba(255, 255, 255, 0.72));
+}
+
+.hotspot-marker.is-gateway .hotspot-reticle::before {
+  border-color: var(--cluster-accent, rgba(231, 181, 100, 0.65));
+}
+
+.hotspot-cluster-tag {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.08rem 0.34rem;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #070b10;
+  background: var(--cluster-accent, var(--accent-edge));
+  vertical-align: middle;
+}
+
+/* Bottom-center rectangular button for behind-camera transitions */
+.behind-camera-dock {
+  position: absolute;
+  bottom: calc(14px * var(--ui-scale, 1));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  max-width: min(92%, 720px);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.behind-camera-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: calc(0.42rem * var(--ui-scale, 1)) calc(0.75rem * var(--ui-scale, 1));
+  border-radius: 6px;
+  border: 1px solid var(--cluster-accent, rgba(231, 181, 100, 0.55));
+  background: rgba(8, 11, 15, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.behind-camera-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(16, 22, 30, 0.95);
+  border-color: var(--cluster-accent, var(--accent-edge));
+}
+
+.behind-camera-btn.is-origin {
+  opacity: 0.46;
+  filter: grayscale(0.88);
+  border-style: dashed;
+  border-color: rgba(132, 150, 163, 0.45);
+}
+
+.behind-camera-btn.is-origin:hover {
+  opacity: 0.85;
+  filter: grayscale(0.3);
+}
+
+.behind-camera-arrow {
+  display: grid;
+  place-items: center;
+  width: calc(28px * var(--ui-scale, 1));
+  height: calc(28px * var(--ui-scale, 1));
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.behind-arrow-lucide {
+  width: calc(16px * var(--ui-scale, 1));
+  height: calc(16px * var(--ui-scale, 1));
+  stroke-width: 2.3;
+  color: var(--cluster-accent, var(--accent-edge));
+}
+
+.behind-camera-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.behind-camera-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: calc(0.75rem * var(--ui-scale, 1));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.behind-cluster-lucide {
+  width: calc(13px * var(--ui-scale, 1));
+  height: calc(13px * var(--ui-scale, 1));
+  stroke-width: 2.2;
+  color: var(--cluster-accent, var(--accent-node));
+  flex-shrink: 0;
+}
+
+.behind-camera-hint {
+  font-size: calc(0.62rem * var(--ui-scale, 1));
+  color: var(--muted);
+  margin-top: 0.12rem;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Environmental lore / inspect markers (smaller diamond, inherits location theme color) */
+.hotspot-marker--inspect {
+  z-index: 3;
+}
+
+.hotspot-marker--inspect .hotspot-reticle {
+  width: calc(30px * var(--ui-scale, 1));
+  height: calc(30px * var(--ui-scale, 1));
+  padding: 0;
+  border-radius: 6px;
+  transform: rotate(45deg);
+  border-color: var(--cluster-accent, var(--accent-node));
+  background: rgba(10, 14, 20, 0.62);
+  cursor: pointer;
+}
+
+.hotspot-marker--inspect .hotspot-reticle::before {
+  display: none;
+}
+
+.hotspot-marker--inspect .hotspot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--cluster-accent, var(--accent-node));
+  box-shadow: 0 0 8px var(--cluster-accent, var(--accent-node));
+}
+
+.hotspot-marker--inspect .hotspot-lucide {
+  width: calc(15px * var(--ui-scale, 1));
+  height: calc(15px * var(--ui-scale, 1));
+  transform: rotate(-45deg);
+  color: var(--cluster-accent, var(--accent-node));
+}
+
+.hotspot-marker--inspect .hotspot-label {
+  font-size: 0.7rem;
+  padding: 0.34rem 0.56rem;
+  border-color: var(--cluster-accent, var(--border));
+}
+
+.hotspot-marker--inspect:not(.is-revealed) .inspect-card {
+  display: none;
+}
+
+.hotspot-marker--inspect.is-revealed {
+  z-index: 7;
+}
+
+.inspect-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+}
+
+.inspect-card-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.inspect-closeup-btn {
+  margin-top: 0.18rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.24rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--cluster-accent, var(--accent-node));
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cluster-accent, var(--accent-node));
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.inspect-closeup-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.inspect-closeup-lucide {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.2;
+}
+
+.hotspot-marker--inspect.has-closeup .hotspot-reticle {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--cluster-accent, #62d8cf) 55%, transparent);
+}
+
+.hotspot-marker--inspect.is-found .hotspot-reticle {
+  background: color-mix(in srgb, var(--cluster-accent, #62d8cf) 20%, rgba(10, 14, 20, 0.78));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cluster-accent, #62d8cf) 45%, transparent);
+}
+
+/* Inspect Close-Up Modal */
+.inspect-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(5, 8, 12, 0.84);
+  backdrop-filter: blur(10px);
+}
+
+.inspect-modal[hidden] {
+  display: none;
+}
+
+.inspect-modal-card {
+  width: min(680px, 94vw);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.95rem 1.1rem;
+  background: rgba(12, 16, 23, 0.96);
+  border: 1px solid rgba(216, 180, 254, 0.45);
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+}
+
+.inspect-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inspect-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.badge--inspect {
+  background: rgba(216, 180, 254, 0.16);
+  color: #e9d5ff;
+  border: 1px solid rgba(216, 180, 254, 0.45);
+}
+
+.inspect-modal-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.inspect-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.inspect-modal-close:hover {
+  background: rgba(216, 180, 254, 0.18);
+  border-color: #d8b4fe;
+}
+
+.inspect-modal-media {
+  position: relative;
+  width: min(66vh, 88vw, 620px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #06090d;
+}
+
+.inspect-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.inspect-modal-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #f3e8ff;
+}
+
+.narrative-text.is-inspect-lore {
+  color: #f3e8ff;
 }
 
 .hotspot-label {
@@ -331,7 +670,7 @@ body {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  width: 245px;
+  width: calc(245px * var(--ui-scale, 1));
   padding: 0.7rem 0.8rem;
   background: var(--surface);
   backdrop-filter: blur(8px);
@@ -339,17 +678,111 @@ body {
   border-radius: 8px;
   z-index: 6;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: width 0.2s ease, padding 0.2s ease;
+}
+
+.graph-map-panel.is-expanded {
+  width: min(calc(480px * var(--ui-scale, 1)), calc(100% - 2rem));
+  padding: 0.85rem 1rem;
+  background: rgba(10, 15, 22, 0.94);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+}
+
+.graph-map-panel.is-expanded .map-cluster-name {
+  max-width: 220px;
+}
+
+.graph-map-panel.is-minimized {
+  width: auto;
+  padding: 0.42rem 0.65rem;
+  cursor: pointer;
+}
+
+.graph-map-panel.is-minimized .graph-map-header {
+  margin-bottom: 0;
+}
+
+.graph-map-panel.is-minimized #graph-map,
+.graph-map-panel.is-minimized .graph-legend,
+.graph-map-panel.is-minimized .map-view-switch {
+  display: none;
 }
 
 .graph-map-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
   color: var(--muted);
   margin-bottom: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.map-expand-btn,
+.map-minimize-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.map-expand-btn:hover,
+.map-minimize-btn:hover {
+  background: rgba(98, 216, 207, 0.16);
+  border-color: var(--accent-node);
+}
+
+.map-min-lucide {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.2;
+}
+
+.map-cluster-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 105px;
+}
+
+.map-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.map-view-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.map-view-btn {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.34rem;
+  cursor: pointer;
+}
+
+.map-view-btn.is-active {
+  background: rgba(98, 216, 207, 0.18);
+  color: var(--accent-node);
 }
 
 .map-mode {
@@ -416,6 +849,67 @@ body {
   filter: drop-shadow(0 0 8px rgba(98, 216, 207, 0.75));
 }
 
+.graph-map-panel.is-dev {
+  border-color: rgba(231, 181, 100, 0.7);
+  box-shadow: 0 0 0 1px rgba(231, 181, 100, 0.25), 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.graph-map-panel.is-dev .graph-node-circle:hover,
+.graph-map-panel.is-dev .graph-edge-pill:hover {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.graph-map-panel.is-dev .graph-edge-line {
+  cursor: pointer;
+}
+
+.graph-map-panel.is-dev .graph-edge-line:hover {
+  stroke: rgba(231, 181, 100, 0.9);
+  stroke-width: 3.5;
+}
+
+.graph-label,
+.graph-sub-label {
+  pointer-events: none;
+}
+
+.graph-edge-line.is-gateway {
+  stroke-dasharray: 4 3;
+  stroke-width: 1.8;
+}
+
+.graph-gateway-pill {
+  fill: #131922;
+  stroke-width: 1.6;
+  cursor: pointer;
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+.graph-gateway-pill.is-active {
+  fill: rgba(231, 181, 100, 0.22);
+}
+
+.graph-cluster-circle {
+  fill: #111720;
+  stroke-width: 2.2;
+  cursor: pointer;
+  transition: fill 0.25s, stroke 0.25s, r 0.25s;
+}
+
+.graph-cluster-circle.is-active {
+  fill: rgba(98, 216, 207, 0.18);
+  filter: drop-shadow(0 0 8px rgba(98, 216, 207, 0.5));
+}
+
+.graph-cluster-sub {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  fill: var(--muted);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
 .graph-label {
   font-family: var(--font-mono);
   font-size: 9px;
@@ -460,10 +954,10 @@ body {
 /* Bottom narrative bar */
 .narrative-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: 0.85rem 1.25rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem 0.85rem;
   background: var(--surface-solid);
   border-top: 1px solid var(--border);
   z-index: 10;
@@ -473,14 +967,13 @@ body {
   font-size: 0.9rem;
   line-height: 1.48;
   color: #cbd7df;
-  max-width: 82ch;
+  max-width: 105ch;
 }
 
 .quick-actions {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
+  align-items: stretch;
+  gap: 0.55rem;
   flex-wrap: wrap;
 }
 
@@ -551,6 +1044,21 @@ body {
 
 .action-btn--node .action-arrow {
   color: var(--accent-node);
+}
+
+.action-btn--back {
+  border-color: rgba(148, 163, 184, 0.5);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.action-btn--back .action-arrow {
+  color: #e2e8f0;
+  font-size: 1.15rem;
+}
+
+.action-btn--back:hover {
+  border-color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.18);
 }
 
 .action-body {
@@ -926,20 +1434,40 @@ body {
 }
 
 /* --- Origin ("came from here") visual distinction --- */
+.hotspot-marker.is-origin {
+  opacity: 0.44;
+  filter: grayscale(0.9);
+  transition: opacity 0.15s ease, filter 0.15s ease, transform 0.15s ease;
+}
+
+.hotspot-marker.is-origin:hover {
+  opacity: 0.82;
+  filter: grayscale(0.35);
+}
+
 .hotspot-marker.is-origin .hotspot-reticle {
   border-style: dashed;
-  border-color: rgba(132, 150, 163, 0.7);
+  border-color: rgba(132, 150, 163, 0.65);
   background: rgba(10, 14, 20, 0.35);
 }
 
 .hotspot-marker.is-origin .hotspot-reticle::before {
   animation: none;
-  border-color: rgba(132, 150, 163, 0.35);
+  border-color: rgba(132, 150, 163, 0.3);
 }
 
 .hotspot-marker.is-origin .hotspot-dot {
   background: var(--muted);
   box-shadow: none;
+}
+
+.hotspot-marker.is-origin .hotspot-lucide {
+  color: var(--muted);
+  filter: none;
+}
+
+.hotspot-marker.is-origin .hotspot-cluster-tag {
+  background: rgba(132, 150, 163, 0.75);
 }
 
 .hotspot-marker.is-origin .hotspot-label {
@@ -948,11 +1476,182 @@ body {
 }
 
 .action-btn.is-origin {
-  opacity: 0.72;
+  opacity: 0.45;
+  filter: grayscale(0.85);
   border-style: dashed;
   border-color: rgba(132, 150, 163, 0.4);
 }
 
+.action-btn.is-origin:hover {
+  opacity: 0.82;
+  filter: grayscale(0.3);
+}
+
 .action-btn.is-origin .action-arrow {
+  color: var(--muted);
+}
+
+/* Interface Settings & Maximize / Zen modes */
+.app-shell.is-header-hidden .hud-bar {
+  display: none;
+}
+
+.app-shell.is-footer-hidden .narrative-bar {
+  display: none;
+}
+
+.floating-restore-btn {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 35;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0.68;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.floating-restore-btn[hidden] {
+  display: none;
+}
+
+.floating-restore-btn:hover {
+  opacity: 1;
+  border-color: var(--accent-node);
+}
+
+.settings-popover {
+  position: fixed;
+  top: 3.35rem;
+  right: 1rem;
+  width: min(290px, calc(100vw - 2rem));
+  padding: 0.85rem 0.95rem;
+  background: rgba(14, 18, 24, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  z-index: 40;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings-popover[hidden] {
+  display: none;
+}
+
+.app-shell.is-header-hidden .settings-popover {
+  top: 3.25rem;
+  left: 0.75rem;
+  right: auto;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.settings-close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.1rem 0.25rem;
+}
+
+.settings-close:hover {
+  color: var(--text);
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.settings-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.scale-pills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+}
+
+.scale-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.32rem 0.2rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.scale-pill.is-active {
+  color: var(--accent-node);
+  border-color: rgba(98, 216, 207, 0.55);
+  background: rgba(98, 216, 207, 0.14);
+}
+
+.settings-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.settings-toggle input {
+  accent-color: var(--accent-node);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+.settings-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem;
+  padding-top: 0.2rem;
+}
+
+.settings-action-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 5px;
+  border: 1px solid rgba(98, 216, 207, 0.45);
+  background: rgba(98, 216, 207, 0.12);
+  color: var(--accent-node);
+  cursor: pointer;
+}
+
+.settings-action-btn--ghost {
+  border-color: var(--border);
+  background: transparent;
   color: var(--muted);
 }

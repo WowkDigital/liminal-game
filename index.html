@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LIMINAL // Transition Graph</title>
-  <link rel="stylesheet" href="styles.css?v=202612040729" />
+  <link rel="stylesheet" href="styles.css?v=202612042332" />
 </head>
 <body>
   <div class="app-shell">
@@ -33,8 +33,58 @@
         <button id="toggle-audio-btn" class="hud-btn" type="button" aria-pressed="false" aria-label="Toggle audio">
           <span class="btn-icon" aria-hidden="true">♪</span><span class="btn-text">Audio: OFF</span>
         </button>
+        <button id="toggle-dev-btn" class="hud-btn" type="button" aria-pressed="false" aria-label="Toggle developer mode" title="Developer Mode: click any node or edge on the minimap to jump directly">
+          <span class="btn-icon" aria-hidden="true">⌘</span><span class="btn-text">Dev: OFF</span>
+        </button>
+        <button id="toggle-settings-btn" class="hud-btn" type="button" aria-expanded="false" aria-controls="settings-popover" aria-label="Interface settings" title="Interface & display settings">
+          <span class="btn-icon" aria-hidden="true">⚙</span><span class="btn-text">UI</span>
+        </button>
       </div>
     </header>
+
+    <!-- Floating restore button when header is hidden -->
+    <button id="floating-restore-btn" class="floating-restore-btn" type="button" hidden aria-label="Show settings and header" title="Interface settings / Restore header">
+      ⚙
+    </button>
+
+    <!-- Interface Settings Popover -->
+    <section id="settings-popover" class="settings-popover" hidden aria-label="Interface settings">
+      <div class="settings-header">
+        <span>INTERFACE SETTINGS</span>
+        <button id="close-settings-btn" class="settings-close" type="button" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">UI SIZE (DEVICE SCALE)</div>
+        <div id="ui-scale-group" class="scale-pills" role="group" aria-label="Interface scale">
+          <button class="scale-pill" type="button" data-scale="0.82">XS</button>
+          <button class="scale-pill" type="button" data-scale="0.92">S</button>
+          <button class="scale-pill is-active" type="button" data-scale="1">M</button>
+          <button class="scale-pill" type="button" data-scale="1.15">L</button>
+          <button class="scale-pill" type="button" data-scale="1.3">XL</button>
+        </div>
+      </div>
+
+      <label class="settings-toggle">
+        <span>Hide top header</span>
+        <input id="opt-hide-header" type="checkbox" />
+      </label>
+
+      <label class="settings-toggle">
+        <span>Hide descriptions &amp; bottom exits</span>
+        <input id="opt-hide-footer" type="checkbox" />
+      </label>
+
+      <label class="settings-toggle">
+        <span>Minimize spatial map</span>
+        <input id="opt-min-map" type="checkbox" />
+      </label>
+
+      <div class="settings-actions">
+        <button id="opt-maximize-btn" class="settings-action-btn" type="button">Maximize Stage</button>
+        <button id="opt-reset-btn" class="settings-action-btn settings-action-btn--ghost" type="button">Reset</button>
+      </div>
+    </section>
 
     <!-- Main Point & Click stage -->
     <main class="stage-wrapper">
@@ -52,11 +102,19 @@
 
         <!-- Corner spatial graph minimap -->
         <aside id="graph-map-panel" class="graph-map-panel" aria-label="Location and transition graph schematic">
-          <div class="graph-map-header">
-            <span>SPATIAL GRAPH</span>
-            <span id="map-mode-label" class="map-mode">NODE</span>
+          <div id="graph-map-header" class="graph-map-header" title="Click to minimize or expand map">
+            <span id="map-cluster-name" class="map-cluster-name">SPATIAL GRAPH</span>
+            <div class="map-header-right">
+              <div class="map-view-switch" role="group" aria-label="Map zoom level">
+                <button id="map-view-cluster-btn" class="map-view-btn is-active" type="button">CLUSTER</button>
+                <button id="map-view-world-btn" class="map-view-btn" type="button">WORLD</button>
+              </div>
+              <span id="map-mode-label" class="map-mode">NODE</span>
+              <button id="map-expand-btn" class="map-expand-btn" type="button" aria-label="Expand map" title="Expand map"></button>
+              <button id="map-minimize-btn" class="map-minimize-btn" type="button" aria-label="Minimize map" title="Minimize map"></button>
+            </div>
           </div>
-          <svg id="graph-map" viewBox="0 0 430 265" role="img" aria-label="Graph of locations and transitions">
+          <svg id="graph-map" viewBox="0 0 340 250" role="img" aria-label="Graph of locations and transitions">
             <!-- Populated dynamically by app.js -->
           </svg>
           <div class="graph-legend">
@@ -76,9 +134,26 @@
       </div>
       <div id="mobile-map-slot" class="mobile-map-slot"></div>
     </footer>
+    <!-- Inspect Close-Up Modal -->
+    <div id="inspect-modal" class="inspect-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inspect-modal-title">
+      <div class="inspect-modal-card">
+        <div class="inspect-modal-header">
+          <div class="inspect-modal-meta">
+            <span class="badge badge--inspect">CLOSE-UP // INSPECT</span>
+            <h2 id="inspect-modal-title" class="inspect-modal-title"></h2>
+          </div>
+          <button id="inspect-modal-close" class="inspect-modal-close" type="button" aria-label="Close close-up">✕</button>
+        </div>
+        <div class="inspect-modal-media">
+          <img id="inspect-modal-img" class="inspect-modal-img" alt="" />
+        </div>
+        <p id="inspect-modal-desc" class="inspect-modal-desc"></p>
+      </div>
+    </div>
   </div>
 
-  <script src="graph-data.js?v=202612040729"></script>
-  <script src="app.js?v=202612040729"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="graph-data.js?v=202612042332"></script>
+  <script src="app.js?v=202612042332"></script>
 </body>
 </html>

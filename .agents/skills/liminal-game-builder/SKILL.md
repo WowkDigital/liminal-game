@@ -96,21 +96,29 @@ Design the `N` new location nodes (`loc_<id>.png`) and the connecting transition
      }
    ]
    ```
-2. Run the pipeline (ComfyUI Krea2 `1024x600` → x2 `2048x1200` → `POST /free` → LM Studio `qwen3-vl-8b-instruct` bbox detection → `lms unload --all`):
+2. Run the pipeline (ComfyUI Krea2 `1024x600` → x2 `2048x1200` → `POST /free` → automatic `2×2` sheet generation in `work/sheets/`; local Qwen3-VL is disabled by default so Gemini Vision handles all visual analysis, and can be re-enabled anytime via `--with-qwen` or `"enabled": true` in `config.json`):
    ```powershell
    python tools/pipeline.py run work\jobs_batch.json
    ```
-   - *Fallback:* If LM Studio is unavailable or fails on any image, run `python tools/gen_krea2_batch.py work\jobs_batch.json` for image generation only, then rely on **Step 5** Gemini Vision calibration.
-3. **Visual Inspection & Calibration (Mandatory):**
-   - Inspect every generated `assets/<file>.png` directly using `read_file`.
+   - *Note:* `make-sheets` runs automatically at the end of `run` (or manually via `python tools/pipeline.py make-sheets work\jobs_batch.json`).
+3. **Visual Inspection, Calibration & Rich Scene Metadata (Mandatory):**
+   - Pack generated images into **2×2 inspection sheets** (`2048×1200`, `1024×600` per tile) to minimize vision tokens and inspect 4 scenes per `read_file`:
+     ```powershell
+     python tools/pipeline.py make-sheets work\jobs_batch.json
+     ```
+   - Inspect each `work/sheets/sheet_*.png` with `read_file`.
    - Verify image quality, liminal atmosphere, and clear walkable exits. If any scene has broken geometry or missing exits, adjust its prompt/seed and regenerate that single job.
-   - Calibrate exact `(x%, y%)` coordinates (using `work/qwen_latest.json` as a starting point when available) so every marker sits squarely on its walkable door/arch/path center, avoiding transoms, reflections, and overlaps.
+   - Extract and record **all four** layers per scene from the 2×2 sheet:
+     1. **Exit portals:** calibrated `(x%, y%)` centers on walkable doors/arches/paths (avoiding transoms, reflections, and overlaps).
+     2. **Environmental `inspects` (1–3 per location):** interesting props/details (e.g. CRT monitor, flip phone, blank clock) with `(x%, y%)` ≥ 12% away from exit portals, a short atmospheric liminal description, and an optional `soundCue`.
+     3. **`accentColor`:** hex color capturing the scene's dominant lighting/mood (e.g. `#f472b6`, `#facc15`).
+     4. **`audio`:** `{ "preset": "<fluorescent_hum|water_echo|crt_static|void_wind|machinery_drone>", "cues": ["...", "..."] }` listing suggested ambient sound elements for future audio synthesis.
 
 ---
 
 ## Step 5: Update Database & Export Map
 
-1. Insert the new `nodes`, `edges`, and calibrated `portals` into `tools/liminal.db` (and update any existing node portals if new edges connect to existing rooms).
+1. Insert the new `nodes`, `edges`, calibrated `portals`, and scene `inspects` / `accent_color` / `audio_json` into `tools/liminal.db` (and update any existing node portals if new edges connect to existing rooms).
 2. Validate graph integrity and zero missing assets:
    ```powershell
    python tools/pipeline.py gaps

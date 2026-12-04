@@ -1,6 +1,6 @@
 # LIMINAL // Transition Graph (`liminal_game`)
 
-An experimental **liminal space** point-and-click exploration game built on a location-and-transition graph, powered by a local asset generation pipeline (**ComfyUI + Krea2 Turbo**), an SQLite workflow orchestrator (**`tools/pipeline.py`**), and hybrid exit detection (**local Qwen3-VL in LM Studio** with **Gemini vision fallback**).
+An experimental **liminal space** point-and-click exploration game built on a clustered location-and-transition graph, powered by a local asset generation pipeline (**ComfyUI + Krea2 Turbo**), an SQLite workflow orchestrator (**`tools/pipeline.py`**), and **Gemini Vision** (`2×2` contact sheets via `make-sheets`, with optional local Qwen3-VL via `--with-qwen`).
 
 - **Live deployment:** https://lim-game.vps.wowkdigitalx.pl
 - **Local mode:** works directly via `file:///.../liminal_game/index.html` (no backend required).
@@ -13,14 +13,16 @@ An experimental **liminal space** point-and-click exploration game built on a lo
 liminal_game/
 ├── index.html                    # HUD layout, 1024:600 stage, SVG minimap, and exit bar
 ├── styles.css                    # Desktop + mobile (portrait & landscape) + return-marker styles
-├── app.js                        # Graph navigation engine, 55 Hz ambient audio, stage scaling
-├── graph-data.js                 # Exported graph definition (10 locations, 13 transitions, 52 markers)
-├── config.json                   # Central config (ComfyUI, LM Studio, Gemini fallback, VPS deploy)
-├── assets/                       # 23 PNG scenes at 2048×1200 (10 locations + 13 transitions)
+├── app.js                        # Clustered graph navigation, Lucide markers, inspect discovery, preload, audio
+├── graph-data.js                 # Exported graph (10 clusters, 45 nodes, 55 edges, 220 portals)
+├── config.json                   # Central config (ComfyUI, Gemini Vision / optional Qwen3-VL, VPS deploy)
+├── assets/                       # 2048×1200 scene PNGs + square inspect close-ups
 ├── tools/
-│   ├── pipeline.py               # SQLite orchestrator (tools/liminal.db): init-db, gaps, run, export
-│   ├── liminal.db                # Local SQLite database (nodes, edges, portals, generations)
-│   ├── gen_krea2_batch.py        # ComfyUI batch generator (Krea2 1024×600 -> x2 2048×1200)
+│   ├── pipeline.py               # SQLite orchestrator (tools/liminal.db): init-db, gaps, run, export, make-sheets
+│   ├── liminal.db                # Local SQLite database (clusters, nodes, edges, portals, inspects, generations)
+│   ├── gen_krea2_batch.py        # Pre-queued ComfyUI Krea2 batch generator (1024×600 -> x2 2048×1200)
+│   ├── gen_inspect_closeup.py    # Square close-up asset generator for inspect items
+│   ├── progress_server.py        # Local Live Progress dashboard (http://127.0.0.1:8799)
 │   └── test_qwen_bbox.py         # BBox exit-detection benchmark (LM Studio Qwen3-VL vs graph-data.js)
 ├── test_results/
 │   └── qwen_bbox_test/           # Benchmark outputs (comparison_sheet.png, results.json, annotated/)
@@ -43,15 +45,23 @@ All pipeline paths and parameters are stored in [config.json](file:///c:/Users/k
 
 ## 3. How the Web Application Works
 
-1. **Spatial Graph (`graph-data.js`):**
-   - **Nodes (`nodes`)** are locations (e.g., `poolrooms`, `office`, `mall`, `subway`, `hotel`, `parking`, `conservatory`, `aqueduct`, `observatory`, `sluice_hall`). Every node has 2–3 exits (`hotspots`) pointing to `targetEdgeId` with exact `(x%, y%)` coordinates. All 10 nodes have degree $\ge 2$ (no leaf dead-ends).
-   - **Edges (`edges`)** are transitional spaces between two nodes (`connects: [nodeA, nodeB]`), with dedicated return and forward markers.
-   - Minimap `mapPos` coordinates form a planar layout with non-crossing connections.
-2. **Locked `1024:600` Aspect Ratio & Zero Marker Drift (`app.js`, `styles.css`):**
-   - `fitSceneCanvas()` keeps `.scene-canvas` locked to an exact `1024 / 600` ratio (`object-fit: fill`), ensuring `#hotspots-layer` aligns **1:1** with the scene artwork across desktop, portrait mobile, and landscape mobile screens.
-   - On portrait mobile (`max-width: 640px`), the scene spans full width without cropping, with narrative text, a 2-column `EXITS` card grid (with `←` / `→` directional arrows), and the embedded minimap scrolling underneath.
-3. **Origin / Return Marker Indicator:**
-   - `app.js` tracks `state.cameViaEdgeId`. Upon entering a location, the portal leading back through the most recently traversed edge receives `.is-origin` (dashed ring, no pulse, `Came from here` / `Return` label) to prevent accidental backtracking loops.
+1. **Clustered Spatial Graph & Two-Level Minimap (`graph-data.js`, `app.js`):**
+   - **Clusters (`clusters`):** 10 themed wings (`core`, `botanical`, `cyberpunk`, `y2k_emo`, `weirdcore`, `doomer_district`, `crystal_cave`, `chem_lab`, `toxic_waste`, `parking_wing`), each with its own `340×250` local coordinate space, accent color, and `CLUSTER | WORLD` minimap view toggle.
+   - **Nodes & Edges:** 45 locations (`nodes`) and 55 transitional corridors (`edges`) with 220 portal markers (`portals`).
+   - **Direct Minimap Controls & Developer Mode:** Dedicated **Expand** (`maximize-2` / `shrink`) and **Minimize** (`minus` / `square`) buttons sit directly in the minimap header (persisted in `localStorage`). Enabling **Dev: ON** (`?dev=1`) lets you click any node or edge on the minimap to teleport directly.
+   - **URL Deep-Linking:** Supports `?loc=<nodeId>`, `?edge=<edgeId>`, and `?dev=1` with browser history sync (`popstate`).
+2. **Locked `1024:600` Aspect Ratio & Full On-Image Navigation (`app.js`, `styles.css`):**
+   - `fitSceneCanvas()` keeps `.scene-canvas` locked to an exact `1024 / 600` ratio (`object-fit: fill`), ensuring `#hotspots-layer` aligns **1:1** with the scene artwork across desktop and mobile.
+   - **Behind-Camera Dock:** Every exit is clickable directly on the stage graphic. Portals marked `behindCamera: true` render in a bottom-center rectangular `.behind-camera-dock` with a Lucide `arrow-down` icon, ensuring full navigability even when the bottom description/exit bar is hidden.
+   - **Lucide Icons for Clusters & Gateways:** Gateway transitions leading into another cluster display the destination cluster's Lucide icon (`CLUSTER_ICONS`), accent color, and short badge (e.g., `CYBER`, `CRYSTAL`, `PARKING`). Inside non-`core` themed clusters, scene markers also display that cluster's Lucide icon.
+   - **Adjacent Image Preloading:** `preloadAdjacentImages()` preloads 1-hop connected scenes immediately and 2-hop scenes during idle time for instant transitions.
+3. **Origin / Return Visual Distinction (`.is-origin`):**
+   - `app.js` tracks `state.cameViaEdgeId`. The portal, behind-camera button, and bottom exit card leading back the way you came receive `.is-origin` — rendered desaturated (`grayscale`) and semi-transparent (`opacity: 0.44–0.46`) with dashed borders so return paths do not visually compete with forward exits.
+4. **Inspect & Object Discovery Mechanic (`inspects`, `#inspect-modal`):**
+   - Environmental inspect points render as diamond markers inheriting the location's theme color (`--cluster-accent` from `entity.accentColor` or the cluster accent).
+   - By default, only the magnifying glass icon (`search`) is shown. Clicking it marks the object as **found** (persisted in `localStorage` under `liminal_found_inspects_v1`), swaps the icon to an object-specific Lucide icon (`flask-conical`, `package`, `gem`, `monitor`, `droplets`, `gauge`, `lightbulb`, `footprints`, `sparkles`), and reveals the object's title card with a **`View close-up`** button (when a close-up image is attached) that opens `#inspect-modal`.
+5. **Interface Settings (`⚙ UI`):**
+   - Device UI scaling (`XS` / `S` / `M` / `L` / `XL` via `--ui-scale`), toggles to hide the top header, hide descriptions & bottom exits, minimize the spatial map, or one-click **`Maximize Stage`** / **`Reset`** (persisted in `localStorage`).
 
 ---
 

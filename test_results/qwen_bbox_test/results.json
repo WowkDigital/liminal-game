@@ -1,10 +1,10 @@
 {
   "model": "dry-run",
-  "scenes_tested": 37,
-  "total_ground_truth_markers": 84,
-  "inside_predicted_box": 84,
+  "scenes_tested": 65,
+  "total_ground_truth_markers": 144,
+  "inside_predicted_box": 144,
   "inside_box_rate": 1.0,
-  "mean_center_dist_pct": 2.46,
+  "mean_center_dist_pct": 2.44,
   "results": [
     {
       "kind": "node",
@@ -274,6 +274,11 @@
           "label": "Concrete stairs descending",
           "x": 84.0,
           "y": 72.0
+        },
+        {
+          "label": "White door behind you",
+          "x": 50.0,
+          "y": 50.0
         }
       ],
       "predictions": [
@@ -312,6 +317,18 @@
           ],
           "x_pct": 85.8,
           "y_pct": 70.0
+        },
+        {
+          "label": "White door behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            415.0,
+            375.0,
+            555.0,
+            655.0
+          ],
+          "x_pct": 48.5,
+          "y_pct": 51.5
         }
       ],
       "matches": [
@@ -331,6 +348,26 @@
             325.0,
             520.0,
             605.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "White door behind you",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "White door behind you",
+          "pred_xy": [
+            48.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            415.0,
+            375.0,
+            555.0,
+            655.0
           ],
           "dist_pct": 2.12,
           "inside_box": true
@@ -403,6 +440,11 @@
           "label": "Dark track tunnel",
           "x": 39.5,
           "y": 49.5
+        },
+        {
+          "label": "Frozen stairwell behind you",
+          "x": 50.0,
+          "y": 50.0
         }
       ],
       "predictions": [
@@ -453,14 +495,26 @@
           ],
           "x_pct": 38.0,
           "y_pct": 51.0
+        },
+        {
+          "label": "Frozen stairwell behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
         }
       ],
       "matches": [
         {
-          "gt_label": "Tiled arch tunnel",
+          "gt_label": "Frozen stairwell behind you",
           "gt_xy": [
             50.0,
-            49.0
+            50.0
           ],
           "pred_label": "Tiled arch tunnel",
           "pred_xy": [
@@ -473,7 +527,27 @@
             555.0,
             645.0
           ],
-          "dist_pct": 2.12,
+          "dist_pct": 1.58,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Tiled arch tunnel",
+          "gt_xy": [
+            50.0,
+            49.0
+          ],
+          "pred_label": "Frozen stairwell behind you",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.06,
           "inside_box": true
         },
         {
@@ -559,6 +633,11 @@
           "label": "Right alcove doorway",
           "x": 88.5,
           "y": 48.0
+        },
+        {
+          "label": "Door 2004 behind you",
+          "x": 50.0,
+          "y": 50.0
         }
       ],
       "predictions": [
@@ -597,6 +676,18 @@
           ],
           "x_pct": 90.3,
           "y_pct": 46.0
+        },
+        {
+          "label": "Door 2004 behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            415.0,
+            375.0,
+            555.0,
+            655.0
+          ],
+          "x_pct": 48.5,
+          "y_pct": 51.5
         }
       ],
       "matches": [
@@ -615,6 +706,26 @@
             595.0,
             375.0,
             735.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Door 2004 behind you",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Door 2004 behind you",
+          "pred_xy": [
+            48.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            415.0,
+            375.0,
+            555.0,
             655.0
           ],
           "dist_pct": 2.12,
@@ -1763,6 +1874,1174 @@
             1000.0
           ],
           "dist_pct": 3.5,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "y2k_bedroom",
+      "name": "Y2K Pink Emo Bedroom",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Hotel corridor behind you",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Beaded closet doorway",
+          "x": 11.5,
+          "y": 48.0
+        },
+        {
+          "label": "Ornate full-length mirror",
+          "x": 89.0,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Hotel corridor behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Beaded closet doorway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            30.0,
+            355.0,
+            170.0,
+            635.0
+          ],
+          "x_pct": 10.0,
+          "y_pct": 49.5
+        },
+        {
+          "label": "Ornate full-length mirror",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            838.0,
+            360.0,
+            978.0,
+            640.0
+          ],
+          "x_pct": 90.8,
+          "y_pct": 50.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Beaded closet doorway",
+          "gt_xy": [
+            11.5,
+            48.0
+          ],
+          "pred_label": "Beaded closet doorway",
+          "pred_xy": [
+            10.0,
+            49.5
+          ],
+          "pred_bbox_1000": [
+            30.0,
+            355.0,
+            170.0,
+            635.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Hotel corridor behind you",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Hotel corridor behind you",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Ornate full-length mirror",
+          "gt_xy": [
+            89.0,
+            52.0
+          ],
+          "pred_label": "Ornate full-length mirror",
+          "pred_xy": [
+            90.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            838.0,
+            360.0,
+            978.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "y2k_closet",
+      "name": "Pink & Black Vanity Closet",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Y2K Bedroom",
+          "x": 50.0,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Y2K Bedroom",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Back to Y2K Bedroom",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Y2K Bedroom",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "mirror_threshold",
+      "name": "Reversed Mirror Gallery",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back through the mirror",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Crimson-lit archway",
+          "x": 9.0,
+          "y": 49.0
+        },
+        {
+          "label": "Obsidian-glass corridor",
+          "x": 85.0,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back through the mirror",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Crimson-lit archway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            5.0,
+            365.0,
+            145.0,
+            645.0
+          ],
+          "x_pct": 7.5,
+          "y_pct": 50.5
+        },
+        {
+          "label": "Obsidian-glass corridor",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            798.0,
+            360.0,
+            938.0,
+            640.0
+          ],
+          "x_pct": 86.8,
+          "y_pct": 50.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Crimson-lit archway",
+          "gt_xy": [
+            9.0,
+            49.0
+          ],
+          "pred_label": "Crimson-lit archway",
+          "pred_xy": [
+            7.5,
+            50.5
+          ],
+          "pred_bbox_1000": [
+            5.0,
+            365.0,
+            145.0,
+            645.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back through the mirror",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back through the mirror",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Obsidian-glass corridor",
+          "gt_xy": [
+            85.0,
+            52.0
+          ],
+          "pred_label": "Obsidian-glass corridor",
+          "pred_xy": [
+            86.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            798.0,
+            360.0,
+            938.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "dark_emo_lounge",
+      "name": "Shadow Basement Lounge",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Mirror Gallery",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Parted velvet curtains",
+          "x": 82.0,
+          "y": 48.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Mirror Gallery",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Parted velvet curtains",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            735.0,
+            355.0,
+            875.0,
+            635.0
+          ],
+          "x_pct": 80.5,
+          "y_pct": 49.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Parted velvet curtains",
+          "gt_xy": [
+            82.0,
+            48.0
+          ],
+          "pred_label": "Parted velvet curtains",
+          "pred_xy": [
+            80.5,
+            49.5
+          ],
+          "pred_bbox_1000": [
+            735.0,
+            355.0,
+            875.0,
+            635.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Mirror Gallery",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Mirror Gallery",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "void_boudoir",
+      "name": "Inverted Dark Bedroom",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Mirror Gallery",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Curtained static archway",
+          "x": 8.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Mirror Gallery",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Curtained static archway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            0.0,
+            395.0,
+            140.0,
+            675.0
+          ],
+          "x_pct": 7.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Curtained static archway",
+          "gt_xy": [
+            8.5,
+            52.0
+          ],
+          "pred_label": "Curtained static archway",
+          "pred_xy": [
+            7.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            0.0,
+            395.0,
+            140.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Mirror Gallery",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Mirror Gallery",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "dream_meadow",
+      "name": "Artificial Sky Meadow",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Mall door behind you",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Freestanding white door",
+          "x": 17.0,
+          "y": 46.0
+        },
+        {
+          "label": "Floating checkered arch",
+          "x": 81.5,
+          "y": 34.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Mall door behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Freestanding white door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            85.0,
+            335.0,
+            225.0,
+            615.0
+          ],
+          "x_pct": 15.5,
+          "y_pct": 47.5
+        },
+        {
+          "label": "Floating checkered arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            763.0,
+            180.0,
+            903.0,
+            460.0
+          ],
+          "x_pct": 83.3,
+          "y_pct": 32.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Freestanding white door",
+          "gt_xy": [
+            17.0,
+            46.0
+          ],
+          "pred_label": "Freestanding white door",
+          "pred_xy": [
+            15.5,
+            47.5
+          ],
+          "pred_bbox_1000": [
+            85.0,
+            335.0,
+            225.0,
+            615.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Mall door behind you",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Mall door behind you",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Floating checkered arch",
+          "gt_xy": [
+            81.5,
+            34.0
+          ],
+          "pred_label": "Floating checkered arch",
+          "pred_xy": [
+            83.3,
+            32.0
+          ],
+          "pred_bbox_1000": [
+            763.0,
+            180.0,
+            903.0,
+            460.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "weird_checkered_hall",
+      "name": "Endless Checkered Hall",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Sky Meadow",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Yellow-lit staircase arch",
+          "x": 81.5,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Sky Meadow",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Yellow-lit staircase arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            730.0,
+            375.0,
+            870.0,
+            655.0
+          ],
+          "x_pct": 80.0,
+          "y_pct": 51.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Yellow-lit staircase arch",
+          "gt_xy": [
+            81.5,
+            50.0
+          ],
+          "pred_label": "Yellow-lit staircase arch",
+          "pred_xy": [
+            80.0,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            730.0,
+            375.0,
+            870.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Sky Meadow",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Sky Meadow",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "eye_atrium",
+      "name": "CRT Watcher Atrium",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Sky Meadow",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Floating violet doorway",
+          "x": 13.5,
+          "y": 48.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Sky Meadow",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Floating violet doorway",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            50.0,
+            355.0,
+            190.0,
+            635.0
+          ],
+          "x_pct": 12.0,
+          "y_pct": 49.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Floating violet doorway",
+          "gt_xy": [
+            13.5,
+            48.0
+          ],
+          "pred_label": "Floating violet doorway",
+          "pred_xy": [
+            12.0,
+            49.5
+          ],
+          "pred_bbox_1000": [
+            50.0,
+            355.0,
+            190.0,
+            635.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Sky Meadow",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Sky Meadow",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "liminal_stair_void",
+      "name": "Impossible Staircase Void",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Watcher Atrium",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Glowing white doorframe",
+          "x": 6.0,
+          "y": 54.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Watcher Atrium",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Glowing white doorframe",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            0.0,
+            415.0,
+            120.0,
+            695.0
+          ],
+          "x_pct": 6.0,
+          "y_pct": 55.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Glowing white doorframe",
+          "gt_xy": [
+            6.0,
+            54.0
+          ],
+          "pred_label": "Glowing white doorframe",
+          "pred_xy": [
+            6.0,
+            55.5
+          ],
+          "pred_bbox_1000": [
+            0.0,
+            415.0,
+            120.0,
+            695.0
+          ],
+          "dist_pct": 1.5,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Watcher Atrium",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Watcher Atrium",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "khrushchyovka_podyezd",
+      "name": "Khrushchyovka Stairwell",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Subway stairs behind you",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Frost-rimed steel door",
+          "x": 24.5,
+          "y": 52.0
+        },
+        {
+          "label": "Ajar apartment door",
+          "x": 76.5,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Subway stairs behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Frost-rimed steel door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            160.0,
+            395.0,
+            300.0,
+            675.0
+          ],
+          "x_pct": 23.0,
+          "y_pct": 53.5
+        },
+        {
+          "label": "Ajar apartment door",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            713.0,
+            340.0,
+            853.0,
+            620.0
+          ],
+          "x_pct": 78.3,
+          "y_pct": 48.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Frost-rimed steel door",
+          "gt_xy": [
+            24.5,
+            52.0
+          ],
+          "pred_label": "Frost-rimed steel door",
+          "pred_xy": [
+            23.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            160.0,
+            395.0,
+            300.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Subway stairs behind you",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Subway stairs behind you",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Ajar apartment door",
+          "gt_xy": [
+            76.5,
+            50.0
+          ],
+          "pred_label": "Ajar apartment door",
+          "pred_xy": [
+            78.3,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            713.0,
+            340.0,
+            853.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "doomer_kitchen",
+      "name": "Late-Night Soviet Kitchen",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Podyezd",
+          "x": 50.0,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Podyezd",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Back to Podyezd",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back to Podyezd",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "panelki_courtyard",
+      "name": "Snowy Panelki Courtyard",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Podyezd door behind you",
+          "x": 50.0,
+          "y": 50.0
+        },
+        {
+          "label": "Snow-dusted concrete arch",
+          "x": 85.0,
+          "y": 72.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Podyezd door behind you",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Snow-dusted concrete arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            765.0,
+            595.0,
+            905.0,
+            875.0
+          ],
+          "x_pct": 83.5,
+          "y_pct": 73.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Snow-dusted concrete arch",
+          "gt_xy": [
+            85.0,
+            72.0
+          ],
+          "pred_label": "Snow-dusted concrete arch",
+          "pred_xy": [
+            83.5,
+            73.5
+          ],
+          "pred_bbox_1000": [
+            765.0,
+            595.0,
+            905.0,
+            875.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Podyezd door behind you",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Podyezd door behind you",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "node",
+      "id": "night_tram_stop",
+      "name": "2:00 AM Winter Tram Stop",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back through the arch",
+          "x": 50.0,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back through the arch",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "x_pct": 51.8,
+          "y_pct": 48.0
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Back through the arch",
+          "gt_xy": [
+            50.0,
+            50.0
+          ],
+          "pred_label": "Back through the arch",
+          "pred_xy": [
+            51.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            448.0,
+            340.0,
+            588.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
           "inside_box": true
         }
       ],
@@ -3588,6 +4867,1311 @@
             360.0,
             328.0,
             640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "hotel_y2k",
+      "name": "Hotel-to-Y2K Threshold",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Hotel Corridor",
+          "x": 24.0,
+          "y": 54.0
+        },
+        {
+          "label": "Enter Y2K Bedroom",
+          "x": 64.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Hotel Corridor",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            188.0,
+            380.0,
+            328.0,
+            660.0
+          ],
+          "x_pct": 25.8,
+          "y_pct": 52.0
+        },
+        {
+          "label": "Enter Y2K Bedroom",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            560.0,
+            395.0,
+            700.0,
+            675.0
+          ],
+          "x_pct": 63.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Y2K Bedroom",
+          "gt_xy": [
+            64.5,
+            52.0
+          ],
+          "pred_label": "Enter Y2K Bedroom",
+          "pred_xy": [
+            63.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            560.0,
+            395.0,
+            700.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Hotel Corridor",
+          "gt_xy": [
+            24.0,
+            54.0
+          ],
+          "pred_label": "Back to Hotel Corridor",
+          "pred_xy": [
+            25.8,
+            52.0
+          ],
+          "pred_bbox_1000": [
+            188.0,
+            380.0,
+            328.0,
+            660.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "y2k_closet_link",
+      "name": "Beaded Closet Passage",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Y2K Bedroom",
+          "x": 24.5,
+          "y": 52.0
+        },
+        {
+          "label": "Enter Vanity Closet",
+          "x": 68.5,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Y2K Bedroom",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            193.0,
+            360.0,
+            333.0,
+            640.0
+          ],
+          "x_pct": 26.3,
+          "y_pct": 50.0
+        },
+        {
+          "label": "Enter Vanity Closet",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            600.0,
+            375.0,
+            740.0,
+            655.0
+          ],
+          "x_pct": 67.0,
+          "y_pct": 51.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Vanity Closet",
+          "gt_xy": [
+            68.5,
+            50.0
+          ],
+          "pred_label": "Enter Vanity Closet",
+          "pred_xy": [
+            67.0,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            600.0,
+            375.0,
+            740.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Y2K Bedroom",
+          "gt_xy": [
+            24.5,
+            52.0
+          ],
+          "pred_label": "Back to Y2K Bedroom",
+          "pred_xy": [
+            26.3,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            193.0,
+            360.0,
+            333.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "mirror_crossing",
+      "name": "Looking-Glass Crossing",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Return to Pink Bedroom",
+          "x": 28.0,
+          "y": 44.0
+        },
+        {
+          "label": "Cross into Dark Side",
+          "x": 71.0,
+          "y": 46.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Return to Pink Bedroom",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            228.0,
+            280.0,
+            368.0,
+            560.0
+          ],
+          "x_pct": 29.8,
+          "y_pct": 42.0
+        },
+        {
+          "label": "Cross into Dark Side",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            625.0,
+            335.0,
+            765.0,
+            615.0
+          ],
+          "x_pct": 69.5,
+          "y_pct": 47.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Cross into Dark Side",
+          "gt_xy": [
+            71.0,
+            46.0
+          ],
+          "pred_label": "Cross into Dark Side",
+          "pred_xy": [
+            69.5,
+            47.5
+          ],
+          "pred_bbox_1000": [
+            625.0,
+            335.0,
+            765.0,
+            615.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Return to Pink Bedroom",
+          "gt_xy": [
+            28.0,
+            44.0
+          ],
+          "pred_label": "Return to Pink Bedroom",
+          "pred_xy": [
+            29.8,
+            42.0
+          ],
+          "pred_bbox_1000": [
+            228.0,
+            280.0,
+            368.0,
+            560.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "mirror_lounge",
+      "name": "Cracked Glass Passage",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Mirror Gallery",
+          "x": 21.0,
+          "y": 50.0
+        },
+        {
+          "label": "Enter Shadow Lounge",
+          "x": 73.0,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Mirror Gallery",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            158.0,
+            340.0,
+            298.0,
+            620.0
+          ],
+          "x_pct": 22.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Enter Shadow Lounge",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            645.0,
+            395.0,
+            785.0,
+            675.0
+          ],
+          "x_pct": 71.5,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Shadow Lounge",
+          "gt_xy": [
+            73.0,
+            52.0
+          ],
+          "pred_label": "Enter Shadow Lounge",
+          "pred_xy": [
+            71.5,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            645.0,
+            395.0,
+            785.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Mirror Gallery",
+          "gt_xy": [
+            21.0,
+            50.0
+          ],
+          "pred_label": "Back to Mirror Gallery",
+          "pred_xy": [
+            22.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            158.0,
+            340.0,
+            298.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "mirror_boudoir",
+      "name": "Obsidian Mirror Corridor",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Mirror Gallery",
+          "x": 49.5,
+          "y": 48.0
+        },
+        {
+          "label": "Enter Dark Bedroom",
+          "x": 76.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Mirror Gallery",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            443.0,
+            320.0,
+            583.0,
+            600.0
+          ],
+          "x_pct": 51.3,
+          "y_pct": 46.0
+        },
+        {
+          "label": "Enter Dark Bedroom",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            680.0,
+            395.0,
+            820.0,
+            675.0
+          ],
+          "x_pct": 75.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Dark Bedroom",
+          "gt_xy": [
+            76.5,
+            52.0
+          ],
+          "pred_label": "Enter Dark Bedroom",
+          "pred_xy": [
+            75.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            680.0,
+            395.0,
+            820.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Mirror Gallery",
+          "gt_xy": [
+            49.5,
+            48.0
+          ],
+          "pred_label": "Back to Mirror Gallery",
+          "pred_xy": [
+            51.3,
+            46.0
+          ],
+          "pred_bbox_1000": [
+            443.0,
+            320.0,
+            583.0,
+            600.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "lounge_boudoir",
+      "name": "Curtained Basement Passage",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Shadow Lounge",
+          "x": 20.0,
+          "y": 50.0
+        },
+        {
+          "label": "Enter Dark Bedroom",
+          "x": 66.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Shadow Lounge",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            148.0,
+            340.0,
+            288.0,
+            620.0
+          ],
+          "x_pct": 21.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Enter Dark Bedroom",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            580.0,
+            395.0,
+            720.0,
+            675.0
+          ],
+          "x_pct": 65.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Dark Bedroom",
+          "gt_xy": [
+            66.5,
+            52.0
+          ],
+          "pred_label": "Enter Dark Bedroom",
+          "pred_xy": [
+            65.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            580.0,
+            395.0,
+            720.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Shadow Lounge",
+          "gt_xy": [
+            20.0,
+            50.0
+          ],
+          "pred_label": "Back to Shadow Lounge",
+          "pred_xy": [
+            21.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            148.0,
+            340.0,
+            288.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "mall_weirdcore",
+      "name": "Mall-to-Meadow Threshold",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Abandoned Mall",
+          "x": 17.0,
+          "y": 48.0
+        },
+        {
+          "label": "Step into Sky Meadow",
+          "x": 74.0,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Abandoned Mall",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            118.0,
+            320.0,
+            258.0,
+            600.0
+          ],
+          "x_pct": 18.8,
+          "y_pct": 46.0
+        },
+        {
+          "label": "Step into Sky Meadow",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            655.0,
+            375.0,
+            795.0,
+            655.0
+          ],
+          "x_pct": 72.5,
+          "y_pct": 51.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Step into Sky Meadow",
+          "gt_xy": [
+            74.0,
+            50.0
+          ],
+          "pred_label": "Step into Sky Meadow",
+          "pred_xy": [
+            72.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            655.0,
+            375.0,
+            795.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Abandoned Mall",
+          "gt_xy": [
+            17.0,
+            48.0
+          ],
+          "pred_label": "Back to Abandoned Mall",
+          "pred_xy": [
+            18.8,
+            46.0
+          ],
+          "pred_bbox_1000": [
+            118.0,
+            320.0,
+            258.0,
+            600.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "meadow_hall",
+      "name": "Meadow-to-Hall Doorframe",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Sky Meadow",
+          "x": 26.0,
+          "y": 50.0
+        },
+        {
+          "label": "Enter Checkered Hall",
+          "x": 77.0,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Sky Meadow",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            208.0,
+            340.0,
+            348.0,
+            620.0
+          ],
+          "x_pct": 27.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Enter Checkered Hall",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            685.0,
+            395.0,
+            825.0,
+            675.0
+          ],
+          "x_pct": 75.5,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Checkered Hall",
+          "gt_xy": [
+            77.0,
+            52.0
+          ],
+          "pred_label": "Enter Checkered Hall",
+          "pred_xy": [
+            75.5,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            685.0,
+            395.0,
+            825.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Sky Meadow",
+          "gt_xy": [
+            26.0,
+            50.0
+          ],
+          "pred_label": "Back to Sky Meadow",
+          "pred_xy": [
+            27.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            208.0,
+            340.0,
+            348.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "meadow_atrium",
+      "name": "Checkered Hill Archway",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Sky Meadow",
+          "x": 19.0,
+          "y": 52.0
+        },
+        {
+          "label": "Enter Watcher Atrium",
+          "x": 76.0,
+          "y": 54.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Sky Meadow",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            138.0,
+            360.0,
+            278.0,
+            640.0
+          ],
+          "x_pct": 20.8,
+          "y_pct": 50.0
+        },
+        {
+          "label": "Enter Watcher Atrium",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            675.0,
+            415.0,
+            815.0,
+            695.0
+          ],
+          "x_pct": 74.5,
+          "y_pct": 55.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Watcher Atrium",
+          "gt_xy": [
+            76.0,
+            54.0
+          ],
+          "pred_label": "Enter Watcher Atrium",
+          "pred_xy": [
+            74.5,
+            55.5
+          ],
+          "pred_bbox_1000": [
+            675.0,
+            415.0,
+            815.0,
+            695.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Sky Meadow",
+          "gt_xy": [
+            19.0,
+            52.0
+          ],
+          "pred_label": "Back to Sky Meadow",
+          "pred_xy": [
+            20.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            138.0,
+            360.0,
+            278.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "hall_void",
+      "name": "Pastel Staircase Threshold",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Checkered Hall",
+          "x": 18.0,
+          "y": 52.0
+        },
+        {
+          "label": "Enter Staircase Void",
+          "x": 71.0,
+          "y": 50.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Checkered Hall",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            128.0,
+            360.0,
+            268.0,
+            640.0
+          ],
+          "x_pct": 19.8,
+          "y_pct": 50.0
+        },
+        {
+          "label": "Enter Staircase Void",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            625.0,
+            375.0,
+            765.0,
+            655.0
+          ],
+          "x_pct": 69.5,
+          "y_pct": 51.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Staircase Void",
+          "gt_xy": [
+            71.0,
+            50.0
+          ],
+          "pred_label": "Enter Staircase Void",
+          "pred_xy": [
+            69.5,
+            51.5
+          ],
+          "pred_bbox_1000": [
+            625.0,
+            375.0,
+            765.0,
+            655.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Checkered Hall",
+          "gt_xy": [
+            18.0,
+            52.0
+          ],
+          "pred_label": "Back to Checkered Hall",
+          "pred_xy": [
+            19.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            128.0,
+            360.0,
+            268.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "atrium_void",
+      "name": "Floating Pool Threshold",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Watcher Atrium",
+          "x": 16.0,
+          "y": 50.0
+        },
+        {
+          "label": "Enter Staircase Void",
+          "x": 71.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Watcher Atrium",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            108.0,
+            340.0,
+            248.0,
+            620.0
+          ],
+          "x_pct": 17.8,
+          "y_pct": 48.0
+        },
+        {
+          "label": "Enter Staircase Void",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            630.0,
+            395.0,
+            770.0,
+            675.0
+          ],
+          "x_pct": 70.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Staircase Void",
+          "gt_xy": [
+            71.5,
+            52.0
+          ],
+          "pred_label": "Enter Staircase Void",
+          "pred_xy": [
+            70.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            630.0,
+            395.0,
+            770.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Watcher Atrium",
+          "gt_xy": [
+            16.0,
+            50.0
+          ],
+          "pred_label": "Back to Watcher Atrium",
+          "pred_xy": [
+            17.8,
+            48.0
+          ],
+          "pred_bbox_1000": [
+            108.0,
+            340.0,
+            248.0,
+            620.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "subway_doomer",
+      "name": "Subway-to-Podyezd Stairs",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Subway Platform",
+          "x": 14.0,
+          "y": 52.0
+        },
+        {
+          "label": "Up to Podyezd",
+          "x": 61.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Subway Platform",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            88.0,
+            360.0,
+            228.0,
+            640.0
+          ],
+          "x_pct": 15.8,
+          "y_pct": 50.0
+        },
+        {
+          "label": "Up to Podyezd",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            530.0,
+            395.0,
+            670.0,
+            675.0
+          ],
+          "x_pct": 60.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Up to Podyezd",
+          "gt_xy": [
+            61.5,
+            52.0
+          ],
+          "pred_label": "Up to Podyezd",
+          "pred_xy": [
+            60.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            530.0,
+            395.0,
+            670.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Subway Platform",
+          "gt_xy": [
+            14.0,
+            52.0
+          ],
+          "pred_label": "Back to Subway Platform",
+          "pred_xy": [
+            15.8,
+            50.0
+          ],
+          "pred_bbox_1000": [
+            88.0,
+            360.0,
+            228.0,
+            640.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "podyezd_courtyard",
+      "name": "Podyezd-to-Courtyard Threshold",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Podyezd",
+          "x": 16.0,
+          "y": 58.0
+        },
+        {
+          "label": "Out to Snowy Courtyard",
+          "x": 64.5,
+          "y": 52.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Podyezd",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            108.0,
+            420.0,
+            248.0,
+            700.0
+          ],
+          "x_pct": 17.8,
+          "y_pct": 56.0
+        },
+        {
+          "label": "Out to Snowy Courtyard",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            560.0,
+            395.0,
+            700.0,
+            675.0
+          ],
+          "x_pct": 63.0,
+          "y_pct": 53.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Out to Snowy Courtyard",
+          "gt_xy": [
+            64.5,
+            52.0
+          ],
+          "pred_label": "Out to Snowy Courtyard",
+          "pred_xy": [
+            63.0,
+            53.5
+          ],
+          "pred_bbox_1000": [
+            560.0,
+            395.0,
+            700.0,
+            675.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Podyezd",
+          "gt_xy": [
+            16.0,
+            58.0
+          ],
+          "pred_label": "Back to Podyezd",
+          "pred_xy": [
+            17.8,
+            56.0
+          ],
+          "pred_bbox_1000": [
+            108.0,
+            420.0,
+            248.0,
+            700.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "podyezd_kitchen",
+      "name": "Apartment Entryway",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Podyezd",
+          "x": 18.0,
+          "y": 54.0
+        },
+        {
+          "label": "Enter Soviet Kitchen",
+          "x": 77.5,
+          "y": 54.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Podyezd",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            128.0,
+            380.0,
+            268.0,
+            660.0
+          ],
+          "x_pct": 19.8,
+          "y_pct": 52.0
+        },
+        {
+          "label": "Enter Soviet Kitchen",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            690.0,
+            415.0,
+            830.0,
+            695.0
+          ],
+          "x_pct": 76.0,
+          "y_pct": 55.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Enter Soviet Kitchen",
+          "gt_xy": [
+            77.5,
+            54.0
+          ],
+          "pred_label": "Enter Soviet Kitchen",
+          "pred_xy": [
+            76.0,
+            55.5
+          ],
+          "pred_bbox_1000": [
+            690.0,
+            415.0,
+            830.0,
+            695.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Podyezd",
+          "gt_xy": [
+            18.0,
+            54.0
+          ],
+          "pred_label": "Back to Podyezd",
+          "pred_xy": [
+            19.8,
+            52.0
+          ],
+          "pred_bbox_1000": [
+            128.0,
+            380.0,
+            268.0,
+            660.0
+          ],
+          "dist_pct": 2.69,
+          "inside_box": true
+        }
+      ],
+      "raw_response": "{}"
+    },
+    {
+      "kind": "edge",
+      "id": "courtyard_tram",
+      "name": "Concrete Street Archway",
+      "elapsed_s": 0.0,
+      "ground_truth": [
+        {
+          "label": "Back to Courtyard",
+          "x": 15.0,
+          "y": 62.0
+        },
+        {
+          "label": "Out to Tram Stop",
+          "x": 68.0,
+          "y": 58.0
+        }
+      ],
+      "predictions": [
+        {
+          "label": "Back to Courtyard",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            98.0,
+            460.0,
+            238.0,
+            740.0
+          ],
+          "x_pct": 16.8,
+          "y_pct": 60.0
+        },
+        {
+          "label": "Out to Tram Stop",
+          "visual_traits": "dry-run synthetic bbox",
+          "bbox_1000": [
+            595.0,
+            455.0,
+            735.0,
+            735.0
+          ],
+          "x_pct": 66.5,
+          "y_pct": 59.5
+        }
+      ],
+      "matches": [
+        {
+          "gt_label": "Out to Tram Stop",
+          "gt_xy": [
+            68.0,
+            58.0
+          ],
+          "pred_label": "Out to Tram Stop",
+          "pred_xy": [
+            66.5,
+            59.5
+          ],
+          "pred_bbox_1000": [
+            595.0,
+            455.0,
+            735.0,
+            735.0
+          ],
+          "dist_pct": 2.12,
+          "inside_box": true
+        },
+        {
+          "gt_label": "Back to Courtyard",
+          "gt_xy": [
+            15.0,
+            62.0
+          ],
+          "pred_label": "Back to Courtyard",
+          "pred_xy": [
+            16.8,
+            60.0
+          ],
+          "pred_bbox_1000": [
+            98.0,
+            460.0,
+            238.0,
+            740.0
           ],
           "dist_pct": 2.69,
           "inside_box": true

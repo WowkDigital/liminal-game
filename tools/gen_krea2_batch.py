@@ -11,12 +11,14 @@ Where jobs.json is a list of objects:
 
 from __future__ import annotations
 
+import copy
 import json
 import random
 import shutil
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -103,49 +105,121 @@ def convert_to_api(wf_path: Path, object_info: dict[str, Any]) -> dict[str, Any]
     return json.loads(proc.stdout)
 
 
-def run_job(job: dict[str, Any], object_info: dict[str, Any]) -> Path:
-    wf_path = prepare_workflow(job)
-    api_prompt = convert_to_api(wf_path, object_info)
-    t0 = time.monotonic()
-    resp = requests.post(f"{COMFY_URL}/prompt", json={"prompt": api_prompt}, timeout=15)
-    resp.raise_for_status()
-    prompt_id = resp.json()["prompt_id"]
-    print(f">>> Queued {job['name']} (prompt_id={prompt_id})", flush=True)
+def build_base_api_template(object_info: dict[str, Any]) -> dict[str, Any]:
+    """Convert MCP_v2.json to ComfyUI API format once and apply static config."""
+    api = convert_to_api(TEMPLATE_WF, object_info)
+    base_w = int(COMFY_CFG["base_width"])
+    base_h = int(COMFY_CFG["base_height"])
+    for node_id, node in api.items():
+        if node_id == "157:177" or (node_id.startswith("157:") and node.get("class_type") == "EmptyLatentImage"):
+            node["inputs"]["width"] = base_w
+            node["inputs"]["height"] = base_h
+    if "180" in api:
+        api["180"]["inputs"]["select"] = bool(COMFY_CFG["upscale_enabled"])
+    if "152" in api:
+        api["152"]["inputs"]["scale_by"] = float(COMFY_CFG["upscale_factor"])
+    return api
 
+
+def build_job_api_prompt(base_api: dict[str, Any], job: dict[str, Any]) -> dict[str, Any]:
+    """Clone pre-converted API workflow in memory and inject per-job prompt/seeds/prefixes."""
+    api = copy.deepcopy(base_api)
+    seed = int(job.get("seed") or random.randint(1, 2_147_483_647))
+    api["65"]["inputs"]["text"] = job["prompt"]
+    api["68"]["inputs"]["seed"] = seed
+    api["102"]["inputs"]["seed"] = seed + 100
+    api["112"]["inputs"]["filename_prefix"] = f"{job['name']}_base"
+    api["113"]["inputs"]["filename_prefix"] = f"{job['name']}_x2"
+    return api
+
+
+def _save_job_output(job: dict[str, Any], prompt_id: str, item: dict[str, Any], t0: float) -> Path:
+    st = item.get("status", {})
+    if st.get("status_str") == "error":
+        raise RuntimeError(f"ComfyUI error for {job['name']}: {st}")
+    outputs = item.get("outputs", {})
+    img_info = (outputs.get("113", {}).get("images") or [None])[0]
+    if img_info is None:
+        for out in outputs.values():
+            if out.get("images"):
+                img_info = out["images"][0]
+                break
+    if img_info is None:
+        raise RuntimeError(f"No output image for {prompt_id}")
+
+    img_bytes = requests.get(
+        f"{COMFY_URL}/view",
+        params={
+            "filename": img_info["filename"],
+            "subfolder": img_info.get("subfolder", ""),
+            "type": img_info.get("type", "output"),
+        },
+        timeout=60,
+    ).content
+    out_path = ASSETS_DIR / job["output"]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_bytes(img_bytes)
+    print(f"    DONE in {time.monotonic() - t0:.1f}s -> {out_path}", flush=True)
+    return out_path
+
+
+def _poll_prompt_until_done(job: dict[str, Any], prompt_id: str, t0: float) -> Path:
     while True:
-        time.sleep(2.5)
-        h = requests.get(f"{COMFY_URL}/history/{prompt_id}", timeout=5).json()
+        time.sleep(0.5)
+        try:
+            h = requests.get(f"{COMFY_URL}/history/{prompt_id}", timeout=30).json()
+        except requests.RequestException:
+            continue
         if prompt_id not in h:
             continue
         item = h[prompt_id]
         st = item.get("status", {})
-        if st.get("status_str") == "error":
-            raise RuntimeError(f"ComfyUI error for {job['name']}: {st}")
         outputs = item.get("outputs", {})
-        if st.get("completed") or outputs:
-            img_info = (outputs.get("113", {}).get("images") or [None])[0]
-            if img_info is None:
-                for out in outputs.values():
-                    if out.get("images"):
-                        img_info = out["images"][0]
-                        break
-            if img_info is None:
-                raise RuntimeError(f"No output image for {prompt_id}")
+        if st.get("status_str") == "error" or st.get("completed") or outputs:
+            return _save_job_output(job, prompt_id, item, t0)
 
-            img_bytes = requests.get(
-                f"{COMFY_URL}/view",
-                params={
-                    "filename": img_info["filename"],
-                    "subfolder": img_info.get("subfolder", ""),
-                    "type": img_info.get("type", "output"),
-                },
-                timeout=30,
-            ).content
-            out_path = ASSETS_DIR / job["output"]
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_bytes(img_bytes)
-            print(f"    DONE in {time.monotonic() - t0:.1f}s -> {out_path}", flush=True)
-            return out_path
+
+def run_job(job: dict[str, Any], object_info: dict[str, Any]) -> Path:
+    base_api = build_base_api_template(object_info)
+    api_prompt = build_job_api_prompt(base_api, job)
+    t0 = time.monotonic()
+    resp = requests.post(f"{COMFY_URL}/prompt", json={"prompt": api_prompt}, timeout=30)
+    resp.raise_for_status()
+    prompt_id = resp.json()["prompt_id"]
+    print(f">>> Queued {job['name']} (prompt_id={prompt_id})", flush=True)
+    return _poll_prompt_until_done(job, prompt_id, t0)
+
+
+def run_batch_prequeued(jobs: list[dict[str, Any]], object_info: dict[str, Any]) -> list[Path]:
+    """Pre-convert template once and pre-queue all jobs so ComfyUI never idles between images."""
+    if not jobs:
+        return []
+    t_prep = time.monotonic()
+    base_api = build_base_api_template(object_info)
+    client_id = uuid.uuid4().hex
+    queued: list[tuple[dict[str, Any], str, float]] = []
+
+    for job in jobs:
+        api_prompt = build_job_api_prompt(base_api, job)
+        resp = requests.post(
+            f"{COMFY_URL}/prompt",
+            json={"prompt": api_prompt, "client_id": client_id},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        prompt_id = resp.json()["prompt_id"]
+        queued.append((job, prompt_id, time.monotonic()))
+        print(f">>> Pre-queued {job['name']} (prompt_id={prompt_id})", flush=True)
+
+    print(
+        f"Pre-queued {len(queued)} jobs in {time.monotonic() - t_prep:.2f}s; collecting outputs...",
+        flush=True,
+    )
+    results: list[Path] = []
+    for idx, (job, prompt_id, _) in enumerate(queued):
+        t_wait = time.monotonic()
+        results.append(_poll_prompt_until_done(job, prompt_id, t_wait if idx > 0 else queued[0][2]))
+    return results
 
 
 def free_vram() -> None:
@@ -162,10 +236,9 @@ def main() -> int:
         return 1
     jobs = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     wait_for_comfy()
-    object_info = requests.get(f"{COMFY_URL}/object_info", timeout=15).json()
+    object_info = requests.get(f"{COMFY_URL}/object_info", timeout=30).json()
     try:
-        for job in jobs:
-            run_job(job, object_info)
+        run_batch_prequeued(jobs, object_info)
     finally:
         if COMFY_CFG.get("free_vram_after_batch", True):
             free_vram()
