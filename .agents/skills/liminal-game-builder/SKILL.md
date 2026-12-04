@@ -62,19 +62,19 @@ Run from `c:\Users\kw314\Documents\AG_2.0\liminal_game` (only after the Live Pro
 
 Design the `N` new location nodes (`loc_<id>.png`) and the connecting transition edges (`trans_<id>.png`):
 
-1. **Topology & Minimap (`mapPos`):**
-   - Read current `nodes` and `mapPos` from `graph-data.js`.
+1. **Topology, Clusters & Minimap (`clusters`, `mapPos`):**
+   - Read current `clusters` and `nodes` from `graph-data.js` / `tools/liminal.db`.
+   - When adding a **new themed cluster**, insert a row into `clusters` (`id`, `short_name`, `name`, `accent`, `world_x`, `world_y`, `entry_node_id`), place its nodes in local `340×250` `mapPos` coordinates, and register a matching Lucide icon in `CLUSTER_ICONS` inside [app.js](../../../app.js).
    - Every node MUST be connected (`degree >= 1`, no isolated `degree == 0` nodes). Standard rooms target **2–3 exits** (up to 4 for hubs), while **selected atmospheric rooms may be leaf nodes (`degree == 1`)** where the only action is turning back the way you came.
-   - Choose planar `mapPos: {x, y}` coordinates (roughly within `x: 20..360`, `y: 20..265` or expanding cleanly outward) so minimap edges do not cross or overlap existing nodes.
 2. **Co-Designed Continuity (Mode B) & Rich Interior Composition:**
    - Define shared bridge motifs between each pair of connected rooms so each transition blends the visual traits, materials, and lighting of both endpoints.
-   - Use **`behindCamera: true`** on return/entrance portals whenever you want to keep the frame focused on **rich interior storytelling and props** (~80% of the prompt) with only **1–2 forward exits** (or **0 visible exits** for a `degree == 1` leaf room). `app.js` hides `behindCamera` markers on the canvas and provides a `↓` return card in `quick-actions`.
+   - Use **`behindCamera: true`** on return/entrance portals whenever you want to keep the frame focused on **rich interior storytelling and props** (~80% of the prompt) with only **1–2 forward exits** (or **0 visible exits** for a `degree == 1` leaf room). `app.js` renders `behindCamera` exits on the stage as a bottom-center rectangular `.behind-camera-dock` button with a Lucide `arrow-down` icon (so every room stays navigable even when the bottom bar is hidden).
 3. **Krea2 Prompting Rules (Mandatory):**
    - Never use generic `generate_image`. Always use `MCP_v2.json` via `tools/gen_krea2_batch.py` or `comfy-mcp`.
    - Start prompts with: `Eye-level first-person wide-angle 24mm architectural photograph of ...`
    - **Positive-only phrasing** (no `no people`, `no text` — use `empty deserted`, `vacant`, `unoccupied`, `silent`).
    - Place visible exits in distinct horizontal zones so markers never overlap on mobile:
-     - **0 visible exits (leaf with `behindCamera: true`):** Full-frame rich interior composition; return via `quick-actions`.
+     - **0 visible exits (leaf with `behindCamera: true`):** Full-frame rich interior composition; return via the bottom-center `.behind-camera-dock` button on the graphic.
      - **1 visible exit:** Center-back `[40%–60%]` or off-center `[25%–35%]` / `[65%–75%]`.
      - **2 visible exits:** Left `[14%–26%]`, Right `[74%–86%]`
      - **3 visible exits:** Left `[12%–22%]`, Center-back `[44%–56%]`, Right `[78%–88%]`
@@ -110,7 +110,7 @@ Design the `N` new location nodes (`loc_<id>.png`) and the connecting transition
    - Verify image quality, liminal atmosphere, and clear walkable exits. If any scene has broken geometry or missing exits, adjust its prompt/seed and regenerate that single job.
    - Extract and record **all four** layers per scene from the 2×2 sheet:
      1. **Exit portals:** calibrated `(x%, y%)` centers on walkable doors/arches/paths (avoiding transoms, reflections, and overlaps).
-     2. **Environmental `inspects` (1–3 per location):** interesting props/details (e.g. CRT monitor, flip phone, blank clock) with `(x%, y%)` ≥ 12% away from exit portals, a short atmospheric liminal description, and an optional `soundCue`.
+     2. **Environmental `inspects` (1–3 per location):** interesting props/details (e.g. CRT monitor, flip phone, blank clock) with `(x%, y%)` ≥ 12% away from exit portals, a short atmospheric liminal description, and an optional square close-up `image` (`assets/inspect_<scene>_<item>.png` via `tools/gen_inspect_closeup.py`). In the UI, inspect markers inherit the location's theme color, show only a magnifying glass (`search`) by default, and swap to an object-specific Lucide icon (`getInspectItemIcon()`) + reveal the title and `View close-up` button on click.
      3. **`accentColor`:** hex color capturing the scene's dominant lighting/mood (e.g. `#f472b6`, `#facc15`).
      4. **`audio`:** `{ "preset": "<fluorescent_hum|water_echo|crt_static|void_wind|machinery_drone>", "cues": ["...", "..."] }` listing suggested ambient sound elements for future audio synthesis.
 
@@ -128,10 +128,12 @@ Design the `N` new location nodes (`loc_<id>.png`) and the connecting transition
    ```powershell
    python tools/pipeline.py export
    ```
-4. Run the offline sanity check:
+4. Run the JS syntax and offline sanity checks:
    ```powershell
+   node -c app.js
    python tools/test_qwen_bbox.py --dry-run
    ```
+   *(Note: with 70+ scenes, `test_qwen_bbox.py --dry-run` may hit Pillow's max image height when saving `comparison_sheet.png`; `pipeline.py gaps` and `node -c app.js` are the primary validators.)*
 
 ---
 
