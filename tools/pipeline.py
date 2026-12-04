@@ -64,7 +64,8 @@ CREATE TABLE IF NOT EXISTS portals (
     y REAL NOT NULL,
     raw_x REAL,
     raw_y REAL,
-    visual_traits TEXT
+    visual_traits TEXT,
+    behind_camera INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS generations (
@@ -83,6 +84,10 @@ def connect_db() -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA_SQL)
+    try:
+        conn.execute("ALTER TABLE portals ADD COLUMN behind_camera INTEGER NOT NULL DEFAULT 0")
+    except sqlite3.OperationalError:
+        pass
     return conn
 
 
@@ -127,8 +132,8 @@ def cmd_init_db(_args: argparse.Namespace) -> int:
             )
             for h in n["hotspots"]:
                 conn.execute(
-                    """INSERT INTO portals (scene_kind, scene_id, target_id, label, hint, x, y, raw_x, raw_y, visual_traits)
-                       VALUES ('node', ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    """INSERT INTO portals (scene_kind, scene_id, target_id, label, hint, x, y, raw_x, raw_y, visual_traits, behind_camera)
+                       VALUES ('node', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (
                         nid,
                         h["targetEdgeId"],
@@ -139,6 +144,7 @@ def cmd_init_db(_args: argparse.Namespace) -> int:
                         float(h["x"]),
                         float(h["y"]),
                         h.get("visualTraits", ""),
+                        1 if h.get("behindCamera") else 0,
                     ),
                 )
 
@@ -186,28 +192,39 @@ def find_gaps(conn: sqlite3.Connection) -> tuple[list[tuple[str, int]], list[str
         degrees[e["node_a"]] = degrees.get(e["node_a"], 0) + 1
         degrees[e["node_b"]] = degrees.get(e["node_b"], 0) + 1
 
-    leaf_nodes = [(nid, deg) for nid, deg in degrees.items() if deg < 2]
+    isolated_nodes = [(nid, deg) for nid, deg in degrees.items() if deg == 0]
+    leaf_nodes = [(nid, deg) for nid, deg in degrees.items() if deg == 1]
     missing_assets: list[str] = []
     for row in list(nodes) + list(edges):
         if not (GAME_DIR / row["image"]).exists():
             missing_assets.append(row["image"])
-    return leaf_nodes, missing_assets
+    return isolated_nodes + leaf_nodes, missing_assets
 
 
 def cmd_gaps(_args: argparse.Namespace) -> int:
     with connect_db() as conn:
-        leaf_nodes, missing_assets = find_gaps(conn)
+        underconnected, missing_assets = find_gaps(conn)
         node_count = conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0]
         edge_count = conn.execute("SELECT COUNT(*) FROM edges").fetchone()[0]
         portal_count = conn.execute("SELECT COUNT(*) FROM portals").fetchone()[0]
 
+    isolated = [(nid, deg) for nid, deg in underconnected if deg == 0]
+    leaves = [(nid, deg) for nid, deg in underconnected if deg == 1]
+
     print(f"DB summary: {node_count} nodes, {edge_count} edges, {portal_count} portals")
-    if leaf_nodes:
-        print("Leaf nodes (degree < 2):")
-        for nid, deg in leaf_nodes:
+    if isolated:
+        print("Isolated nodes (degree == 0):")
+        for nid, deg in isolated:
             print(f"  - {nid}: degree={deg}")
     else:
-        print("Leaf nodes (degree < 2): NONE (all nodes have degree >= 2)")
+        print("Isolated nodes (degree == 0): NONE")
+
+    if leaves:
+        print("Leaf rooms (degree == 1, return-only allowed):")
+        for nid, deg in leaves:
+            print(f"  - {nid}: degree={deg}")
+    else:
+        print("Leaf rooms (degree == 1): NONE (all nodes have degree >= 2)")
 
     if missing_assets:
         print("Missing assets:")
@@ -290,11 +307,12 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def cmd_export(args: argparse.Namespace) -> int:
     with connect_db() as conn:
-        leaf_nodes, missing_assets = find_gaps(conn)
+        underconnected, missing_assets = find_gaps(conn)
+        isolated_nodes = [(nid, deg) for nid, deg in underconnected if deg == 0]
         if missing_assets:
             raise RuntimeError(f"Cannot export; missing assets: {missing_assets}")
-        if leaf_nodes and not args.allow_leaves:
-            raise RuntimeError(f"Leaf nodes found (degree < 2): {leaf_nodes}. Pass --allow-leaves to override.")
+        if isolated_nodes:
+            raise RuntimeError(f"Isolated nodes found (degree == 0): {isolated_nodes}")
 
         nodes_rows = conn.execute("SELECT * FROM nodes ORDER BY rowid").fetchall()
         edges_rows = conn.execute("SELECT * FROM edges ORDER BY rowid").fetchall()
@@ -323,6 +341,7 @@ def cmd_export(args: argparse.Namespace) -> int:
                         "hint": p["hint"] or "",
                         "x": int(p["x"]) if float(p["x"]).is_integer() else round(float(p["x"]), 2),
                         "y": int(p["y"]) if float(p["y"]).is_integer() else round(float(p["y"]), 2),
+                        **({"behindCamera": True} if p["behind_camera"] else {}),
                     }
                     for p in portals
                 ],

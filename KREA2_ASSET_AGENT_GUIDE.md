@@ -97,13 +97,17 @@ Choose between two generation modes depending on the task:
 
 ## 4. Krea2 Prompting & Framing Rules for Point-and-Click
 
-1. **Camera & Composition:**
+1. **Camera & Composition (Rich Interior Mode + `behindCamera`):**
    - Always start with: `Eye-level first-person wide-angle 24mm architectural photograph of ...`
-   - Place portals in distinct horizontal zones so markers never overlap on mobile (`360px` wide):
-     - **2 exits:** Left `[14%–26%]` and Right `[74%–86%]`.
-     - **3 exits:** Left `[12%–22%]`, Center-back `[44%–56%]`, Right `[78%–88%]`.
-     - **4 exits (large hubs):** Far-left `[10%–18%]`, Mid-left `[32%–40%]`, Mid-right `[60%–68%]`, Far-right `[82%–90%]`.
-   - Keep portal centers inside safe vertical bounds: `y ∈ [28%, 76%]` (avoids desktop HUD/narrative edges and mobile label clipping).
+   - **Avoid "empty hall with 3 doors" syndrome:** You do **not** need to cram every connection into the image.
+     - **Behind-camera exit (`behindCamera: true`):** Treat the entrance behind the player as `behindCamera: true` (handled via the `↓` button in `quick-actions`, with no floating marker on the image). Dedicate ~80% of the prompt to rich interior details, props, furniture, machinery, lighting, and atmosphere, and place only **1–2 forward exits** in the frame.
+     - **Optional Leaf Rooms (`degree == 1`):** Special atmospheric rooms may be pure dead-end/sanctuary leaves with **0 visible exits** in the frame (`behindCamera: true` on their single return portal), letting 100% of the composition focus on environmental storytelling.
+   - When placing **2–4 visible portals** in one frame, keep them in distinct horizontal zones so markers never overlap on mobile (`360px` wide):
+     - **1 visible exit:** Center-back `[40%–60%]` or off-center `[25%–35%]` / `[65%–75%]`.
+     - **2 visible exits:** Left `[14%–26%]` and Right `[74%–86%]`.
+     - **3 visible exits:** Left `[12%–22%]`, Center-back `[44%–56%]`, Right `[78%–88%]`.
+     - **4 visible exits (large hubs):** Far-left `[10%–18%]`, Mid-left `[32%–40%]`, Mid-right `[60%–68%]`, Far-right `[82%–90%]`.
+   - Keep visible portal centers inside safe vertical bounds: `y ∈ [28%, 76%]` (avoids desktop HUD/narrative edges and mobile label clipping).
 2. **Positive-Only Phrasing (Krea2 Rule):**
    - Krea2 responds poorly to negations (`no people`, `no text`). Describe emptiness positively: `empty deserted`, `vacant`, `unoccupied`, `silent still water`, `clean uninterrupted floor`.
 3. **Atmospheric Consistency:**

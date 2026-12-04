@@ -145,6 +145,7 @@
     if (state.type === "node") {
       const node = graph.nodes[state.id];
       node.hotspots.forEach((hs) => {
+        if (hs.behindCamera) return;
         const isOrigin = hs.targetEdgeId === state.cameViaEdgeId;
         const btn = createHotspotButton({
           x: hs.x,
@@ -210,7 +211,7 @@
   }
 
   // --- Render bottom quick-action cards (direction arrow follows marker side) ---
-  function createActionCard({ x, title, sub, variant, isOrigin, onClick }) {
+  function createActionCard({ x, title, sub, variant, isOrigin, behindCamera, onClick }) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `action-btn action-btn--${variant}`;
@@ -219,7 +220,7 @@
     const arrow = document.createElement("span");
     arrow.className = "action-arrow";
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = x < 50 ? "←" : "→";
+    arrow.textContent = behindCamera ? "↓" : (x < 50 ? "←" : "→");
 
     const body = document.createElement("span");
     body.className = "action-body";
@@ -232,7 +233,7 @@
     body.appendChild(t);
     body.appendChild(s);
 
-    if (x < 50) {
+    if (behindCamera || x < 50) {
       btn.appendChild(arrow);
       btn.appendChild(body);
     } else {
@@ -250,16 +251,27 @@
     if (state.type === "node") {
       const node = graph.nodes[state.id];
       [...node.hotspots]
-        .sort((a, b) => a.x - b.x)
+        .sort((a, b) => {
+          if (Boolean(a.behindCamera) !== Boolean(b.behindCamera)) {
+            return a.behindCamera ? -1 : 1;
+          }
+          return a.x - b.x;
+        })
         .forEach((hs) => {
           const isOrigin = hs.targetEdgeId === state.cameViaEdgeId;
+          const behindCamera = Boolean(hs.behindCamera);
           els.quickActions.appendChild(
             createActionCard({
               x: hs.x,
               title: hs.label,
-              sub: isOrigin ? `Return · ${hs.hint}` : hs.hint,
+              sub: behindCamera
+                ? `Behind you · ${hs.hint || "Turn back"}`
+                : isOrigin
+                ? `Return · ${hs.hint}`
+                : hs.hint,
               variant: "edge",
               isOrigin,
+              behindCamera,
               onClick: () => enterEdge(hs.targetEdgeId, node.id),
             })
           );

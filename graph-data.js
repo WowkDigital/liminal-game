@@ -128,8 +128,8 @@ window.LIMINAL_GRAPH = {
           "targetEdgeId": "underpass",
           "label": "Tiled arch tunnel",
           "hint": "Passage toward the 1970s Hotel",
-          "x": 47,
-          "y": 50
+          "x": 50,
+          "y": 49
         },
         {
           "targetEdgeId": "ramp",
@@ -137,6 +137,13 @@ window.LIMINAL_GRAPH = {
           "hint": "Passage toward Parking B4",
           "x": 84,
           "y": 57
+        },
+        {
+          "targetEdgeId": "track_tunnel",
+          "label": "Dark track tunnel",
+          "hint": "Passage toward Cyber-Clinic",
+          "x": 39.5,
+          "y": 49.5
         }
       ]
     },
@@ -200,6 +207,13 @@ window.LIMINAL_GRAPH = {
           "hint": "Passage toward the Subway",
           "x": 73.5,
           "y": 46
+        },
+        {
+          "targetEdgeId": "cable_duct",
+          "label": "Under-platform duct",
+          "hint": "Passage toward Server Vault",
+          "x": 73,
+          "y": 61
         }
       ]
     },
@@ -319,6 +333,191 @@ window.LIMINAL_GRAPH = {
           "hint": "Passage toward the Observatory",
           "x": 78.5,
           "y": 49.75
+        }
+      ]
+    },
+    "server_vault": {
+      "id": "server_vault",
+      "shortName": "SERVERS",
+      "name": "Cryogenic Server Vault",
+      "subtitle": "NODE 11 // CRYOGENIC DATA VAULT",
+      "description": "Rows of tall matte-black server racks hum with cyan and electric-blue status LEDs above perforated steel grating. Overhead fiber-optic cable trays converge between a yellow-striped floor hatch, a magenta-lit airlock, and a sterile teal clinic doorway.",
+      "image": "assets/loc_server_vault.png",
+      "mapPos": {
+        "x": 285,
+        "y": 38
+      },
+      "hotspots": [
+        {
+          "targetEdgeId": "cable_duct",
+          "label": "Hazard floor hatch",
+          "hint": "Passage toward Parking B4",
+          "x": 11,
+          "y": 69
+        },
+        {
+          "targetEdgeId": "neon_airlock",
+          "label": "Magenta airlock",
+          "hint": "Passage toward Neon Alley",
+          "x": 50,
+          "y": 50
+        },
+        {
+          "targetEdgeId": "clinic_corridor",
+          "label": "Teal LED doorway",
+          "hint": "Passage toward Cyber-Clinic",
+          "x": 92,
+          "y": 50
+        }
+      ]
+    },
+    "neon_alley": {
+      "id": "neon_alley",
+      "shortName": "ALLEY",
+      "name": "Sector 9 Neon Alley",
+      "subtitle": "NODE 12 // RAIN-SLICKED SECTOR 9",
+      "description": "A silent megablock service alley at perpetual 3:00 AM. Wet black asphalt mirrors vertical magenta and cyan neon light bars beneath tangled power cables, flanked by a brushed-steel vault airlock and a frosted-glass clinic vestibule.",
+      "image": "assets/loc_neon_alley.png",
+      "mapPos": {
+        "x": 332,
+        "y": 92
+      },
+      "hotspots": [
+        {
+          "targetEdgeId": "neon_airlock",
+          "label": "Steel vault airlock",
+          "hint": "Passage toward Server Vault",
+          "x": 16.5,
+          "y": 52
+        },
+        {
+          "targetEdgeId": "clinic_vestibule",
+          "label": "Frosted glass vestibule",
+          "hint": "Passage toward Cyber-Clinic",
+          "x": 84,
+          "y": 50
+        },
+        {
+          "targetEdgeId": "steam_conduit",
+          "label": "Steam-filled alley",
+          "hint": "Passage toward Reactor Core",
+          "x": 50,
+          "y": 55
+        }
+      ]
+    },
+    "cyber_clinic": {
+      "id": "cyber_clinic",
+      "shortName": "CLINIC",
+      "name": "Abandoned Cyber-Clinic",
+      "subtitle": "NODE 13 // AUGMENTATION BAY",
+      "description": "Vacant chrome surgical chairs sit beneath dark monitors glowing faintly teal against glossy white-and-slate paneling. Rain-misty glass doors glow with magenta street light between a blue security corridor and a concrete transit stairwell.",
+      "image": "assets/loc_cyber_clinic.png",
+      "mapPos": {
+        "x": 278,
+        "y": 136
+      },
+      "hotspots": [
+        {
+          "targetEdgeId": "clinic_corridor",
+          "label": "Blue security corridor",
+          "hint": "Passage toward Server Vault",
+          "x": 12.5,
+          "y": 50
+        },
+        {
+          "targetEdgeId": "clinic_vestibule",
+          "label": "Rain-misty glass doors",
+          "hint": "Passage toward Neon Alley",
+          "x": 56.5,
+          "y": 52
+        },
+        {
+          "targetEdgeId": "track_tunnel",
+          "label": "Concrete stairwell",
+          "hint": "Passage toward the Subway",
+          "x": 81.5,
+          "y": 52
+        }
+      ]
+    },
+    "reactor_core": {
+      "id": "reactor_core",
+      "shortName": "REACTOR",
+      "name": "Megablock Cooling Reactor",
+      "subtitle": "NODE 14 // HEAVY COOLING TURBINES",
+      "description": "Towering cylindrical steel turbines and hydraulic pistons hiss with rising steam beneath bundles of thick black power cables and glowing cyan and magenta coolant pipes. Beyond the grated catwalk, a single amber-lit armored blast doorway leads deeper.",
+      "image": "assets/loc_reactor_core.png",
+      "mapPos": {
+        "x": 386,
+        "y": 74
+      },
+      "hotspots": [
+        {
+          "targetEdgeId": "steam_conduit",
+          "label": "Steam conduit behind",
+          "hint": "Turn back toward Neon Alley",
+          "x": 50,
+          "y": 90,
+          "behindCamera": true
+        },
+        {
+          "targetEdgeId": "blast_gantry",
+          "label": "Amber blast doorway",
+          "hint": "Passage toward Cable Foundry",
+          "x": 68,
+          "y": 52
+        }
+      ]
+    },
+    "cable_foundry": {
+      "id": "cable_foundry",
+      "shortName": "FOUNDRY",
+      "name": "High-Voltage Cable Foundry",
+      "subtitle": "NODE 15 // ROBOTIC SPOOLING HALL",
+      "description": "Giant industrial wire-spooling drums and frozen yellow robotic assembly arms stand beneath overhead gantry cranes and hanging curtains of glowing fiber-optic cables. In the center background, a pressurized cyan hatch descends toward the mainframe sanctum.",
+      "image": "assets/loc_cable_foundry.png",
+      "mapPos": {
+        "x": 396,
+        "y": 142
+      },
+      "hotspots": [
+        {
+          "targetEdgeId": "blast_gantry",
+          "label": "Gantry bay behind",
+          "hint": "Turn back toward Reactor Core",
+          "x": 50,
+          "y": 90,
+          "behindCamera": true
+        },
+        {
+          "targetEdgeId": "hatch_shaft",
+          "label": "Pressurized cyan hatch",
+          "hint": "Passage toward Netrunner Sanctum",
+          "x": 50,
+          "y": 55
+        }
+      ]
+    },
+    "netrunner_den": {
+      "id": "netrunner_den",
+      "shortName": "SANCTUM",
+      "name": "Overclocked Netrunner Sanctum",
+      "subtitle": "NODE 16 // MAINFRAME LEAF SANCTUM",
+      "description": "Stacked CRT telemetry monitors, oscilloscopes, and liquid-cooled server monoliths surround a vacant cybernetic chair wired into a cascade of glowing cyan umbilical cables. There is no further passage here—only the airlock behind you.",
+      "image": "assets/loc_netrunner_den.png",
+      "mapPos": {
+        "x": 388,
+        "y": 212
+      },
+      "hotspots": [
+        {
+          "targetEdgeId": "hatch_shaft",
+          "label": "Sanctum airlock behind",
+          "hint": "Turn back toward Cable Foundry",
+          "x": 50,
+          "y": 90,
+          "behindCamera": true
         }
       ]
     }
@@ -633,6 +832,198 @@ window.LIMINAL_GRAPH = {
           "x": 71,
           "y": 46,
           "label": "Arch to Observatory Dome"
+        }
+      }
+    },
+    "cable_duct": {
+      "id": "cable_duct",
+      "shortName": "DUCT",
+      "name": "Underground Cable Duct",
+      "subtitle": "EDGE N // PARKING B4 ⇄ SERVER VAULT",
+      "description": "Thick bundles of power cables run overhead in steel trays above damp concrete. Yellow hazard striping marks the ramp back to Parking B4 opposite a heavy steel vault door glowing with cool cyan server LEDs.",
+      "image": "assets/trans_cable_duct.png",
+      "connects": [
+        "parking",
+        "server_vault"
+      ],
+      "hotspots": {
+        "parking": {
+          "x": 31,
+          "y": 52,
+          "label": "Ramp to Parking B4"
+        },
+        "server_vault": {
+          "x": 73,
+          "y": 52,
+          "label": "Vault door to Servers"
+        }
+      }
+    },
+    "neon_airlock": {
+      "id": "neon_airlock",
+      "shortName": "AIRLOCK",
+      "name": "Decontamination Airlock",
+      "subtitle": "EDGE O // SERVER VAULT ⇄ NEON ALLEY",
+      "description": "Brushed steel walls and condensation-beaded glass divide two worlds: dark blue server racks behind the left vault door, and wet black asphalt reflecting magenta neon in the alley beyond.",
+      "image": "assets/trans_neon_airlock.png",
+      "connects": [
+        "server_vault",
+        "neon_alley"
+      ],
+      "hotspots": {
+        "server_vault": {
+          "x": 29,
+          "y": 53,
+          "label": "Door to Server Vault"
+        },
+        "neon_alley": {
+          "x": 65,
+          "y": 53,
+          "label": "Exit to Neon Alley"
+        }
+      }
+    },
+    "clinic_corridor": {
+      "id": "clinic_corridor",
+      "shortName": "CORRIDOR",
+      "name": "Security Corridor",
+      "subtitle": "EDGE P // SERVER VAULT ⇄ CYBER-CLINIC",
+      "description": "Matte-slate composite panels and electric-blue floor strip lighting link a heavy steel data-vault bulkhead on the left with a bright white-and-teal clinic doorway on the right.",
+      "image": "assets/trans_clinic_corridor.png",
+      "connects": [
+        "server_vault",
+        "cyber_clinic"
+      ],
+      "hotspots": {
+        "server_vault": {
+          "x": 31,
+          "y": 52,
+          "label": "Bulkhead to Server Vault"
+        },
+        "cyber_clinic": {
+          "x": 73,
+          "y": 55,
+          "label": "Door to Cyber-Clinic"
+        }
+      }
+    },
+    "clinic_vestibule": {
+      "id": "clinic_vestibule",
+      "shortName": "VESTIBULE",
+      "name": "Clinic Glass Vestibule",
+      "subtitle": "EDGE Q // NEON ALLEY ⇄ CYBER-CLINIC",
+      "description": "Wet terrazzo tiles reflect a teal overhead fluorescent tube between rain-streaked glass double doors opening onto the neon alley and a sterile clinic bay doorway.",
+      "image": "assets/trans_clinic_vestibule.png",
+      "connects": [
+        "neon_alley",
+        "cyber_clinic"
+      ],
+      "hotspots": {
+        "neon_alley": {
+          "x": 35,
+          "y": 52,
+          "label": "Glass doors to Alley"
+        },
+        "cyber_clinic": {
+          "x": 66,
+          "y": 52,
+          "label": "Bay to Cyber-Clinic"
+        }
+      }
+    },
+    "track_tunnel": {
+      "id": "track_tunnel",
+      "shortName": "TUNNEL",
+      "name": "Subway Track Tunnel",
+      "subtitle": "EDGE R // CYBER-CLINIC ⇄ SUBWAY",
+      "description": "Ribbed concrete walls and dim fluorescent tubes follow a narrow steel rail track from a teal-lit clinic stairwell door toward a dark arched subway tunnel with a yellow tactile edge.",
+      "image": "assets/trans_track_tunnel.png",
+      "connects": [
+        "cyber_clinic",
+        "subway"
+      ],
+      "hotspots": {
+        "cyber_clinic": {
+          "x": 33,
+          "y": 51,
+          "label": "Stairwell to Clinic"
+        },
+        "subway": {
+          "x": 72,
+          "y": 51,
+          "label": "Tunnel to Subway"
+        }
+      }
+    },
+    "steam_conduit": {
+      "id": "steam_conduit",
+      "shortName": "CONDUIT",
+      "name": "Steam Conduit Passage",
+      "subtitle": "EDGE S // NEON ALLEY ⇄ REACTOR CORE",
+      "description": "Thick bundled power cables and hissing steam pipes line concrete and rusted steel walls above wet metal grating, linking the rain-slicked neon alley to a heavy turbine bulkhead.",
+      "image": "assets/trans_steam_conduit.png",
+      "connects": [
+        "neon_alley",
+        "reactor_core"
+      ],
+      "hotspots": {
+        "neon_alley": {
+          "x": 26,
+          "y": 53,
+          "label": "Alley arch to Sector 9"
+        },
+        "reactor_core": {
+          "x": 73,
+          "y": 52,
+          "label": "Turbine bulkhead"
+        }
+      }
+    },
+    "blast_gantry": {
+      "id": "blast_gantry",
+      "shortName": "GANTRY",
+      "name": "Armored Blast Gantry",
+      "subtitle": "EDGE T // REACTOR CORE ⇄ CABLE FOUNDRY",
+      "description": "An elevated steel catwalk flanked by massive hydraulic conduits, pulsing cyan coolant pipes, and hanging cable bundles bridges the steamy reactor bay and the cavernous cable foundry.",
+      "image": "assets/trans_blast_gantry.png",
+      "connects": [
+        "reactor_core",
+        "cable_foundry"
+      ],
+      "hotspots": {
+        "reactor_core": {
+          "x": 20,
+          "y": 63,
+          "label": "Bay door to Reactor"
+        },
+        "cable_foundry": {
+          "x": 71,
+          "y": 56,
+          "label": "Gantry to Cable Foundry"
+        }
+      }
+    },
+    "hatch_shaft": {
+      "id": "hatch_shaft",
+      "shortName": "AIRLOCK",
+      "name": "Mainframe Umbilical Airlock",
+      "subtitle": "EDGE U // CABLE FOUNDRY ⇄ NETRUNNER SANCTUM",
+      "description": "Wall-mounted server blades, coiled fiber-optic umbilical cables, and neon strip lights crowd a tight pressurized airlock between the foundry hatch and the glowing CRT sanctum.",
+      "image": "assets/trans_hatch_shaft.png",
+      "connects": [
+        "cable_foundry",
+        "netrunner_den"
+      ],
+      "hotspots": {
+        "cable_foundry": {
+          "x": 24,
+          "y": 52,
+          "label": "Hatch to Cable Foundry"
+        },
+        "netrunner_den": {
+          "x": 69,
+          "y": 53,
+          "label": "Door to Netrunner Sanctum"
         }
       }
     }
